@@ -1,0 +1,239 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="colorPrimary">#004695</color>
+    <color name="colorAccent">#1C42E8</color>
+    <color name="white">#FFFFFF</color>
+    <color name="main_color_blue">#004695</color>
+    <color name="main_text_disable">#9b9b9b</color>
+    <color name="colorPrimaryBlueCoppel">#004695</color>
+    <color name="colorSecondBlueCoppel">#1C42E8</color>
+    <color name="colorThirdBlueCoppel">#0074c7</color>
+    <color name="colorFourthBlueCoppel">#0385d9</color>
+    <color name="colorFifthBlueCoppel">#1093e6</color>
+    <color name="colorBlueLight">#0a9dd5</color>
+    <color name="colorBackgroundSplash">#026bb5</color>
+    <color name="colorYellowCoppel">#F0D224</color>
+    <color name="colorTextTranslucent">#61ffffff</color>
+    <color name="colorGreen">#6dc310</color>
+    <color name="colorRedLight">#eb5757</color>
+    <color name="colorBackgroundDialogs">#98000000</color>
+    <color name="colorBackgroundFragments">#f6f7f9</color>
+    <color name="colorTextGray">#969696</color>
+    <color name="colorTextGrayScheduler">#999999</color>
+    <color name="colorTextGrayDark">#5f6062</color>
+    <color name="colorTextGrayCompany">#666666</color>
+    <color name="colorBackgroundGray">#33a3a3a3</color>
+    <color name="colorSavingHeaderText">#5f6062</color>
+    <color name="colorRed">#b00020</color>
+    <color name="colorOrange">#fd7700</color>
+    <color name="colorBackgroundFavorites">#f2f1f1</color>
+    <color name="colorMelon">#ff8256</color>
+    <color name="colorLabelCreateAccount">#199dd5</color>
+
+    <color name="colorBordeGrisToolbar">#4C002028</color>
+    <color name="colorBordeTransparentToolbar">#00FFFFFF</color>
+
+
+    <color name="colorGrisDeshabilitado">#c3c0c4</color>
+    <color name="disableItem">#e4e4e4</color>
+
+    <color name="transparentIndicatorSelected">#80FFFFFF</color>
+    <color name="transparentIndicator">#B3FFFFFF</color>
+    <!-- Visionarios -->
+    <color name="colorPrimaryCoppelNaranja">#F2994A</color>
+    <color name="colorPrimaryCoppelAmarillo">#F0D224</color>
+    <color name="colorPrimaryCoppelAzul">#1C42E8</color>
+    <color name="colorPrimaryCoppelAzul2">#2281C5</color>
+    <color name="colorSecundaryCoppelBlanco">#F2F2F2</color>
+    <color name="colorSecundaryCoppelAmarillo">#FEC62A</color>
+    <color name="colorSecundaryCoppelGris">#838282</color>
+    <color name="colorSecundaryCoppelVerde">#6DC310</color>
+    <color name="colorSecundaryCoppelGris2">#c4c4c4</color>
+
+    <color name="colorBackgroundCoppelBlanco">#ffffff</color>
+    <color name="colorBackgroundCoppelBlanco2">#FCFCFC</color>
+
+    <color name="colorBackgroundCoppelGris">#F7F7F7</color>
+    <color name="colorTextCoppelNegro">#4F4F4F</color>
+    <color name="colorBackgroundCoppelGris2">#E0E0E0</color>
+    <color name="colorBackgroundCoppelNegro">#000000</color>
+    <color name="colorBackgroundCoppelNegro2">#1e1f1f</color>
+    <color name="colorBackgroundDivider">#d4d4d4</color>
+    <color name="colorScheduler">#081754</color>
+
+
+    <color name="colorBackgroundDialogDateTime">#0a9dd5</color>
+    <color name="colorDaySelect">#6fcf97</color>
+    <color name="transparent">#00FFFFFF</color>
+
+    <color name="colorTextBlueCoppel">#0065b2</color>
+    <color name="colorTextCode">#00599c</color>
+    <color name="colorBackgroundCode">#f8f8f8</color>
+
+    <color name="background_gray">#ebebeb</color>
+    <color name="black">#FF000000</color>
+    <color name="black_transparency_seven">#85000000</color>
+
+    <!-- mdtp colors (migrated from componentCalendar/library modules) -->
+    <color name="mdtp_white">#ffffff</color>
+    <color name="mdtp_background_color">@color/mdtp_white</color>
+    <color name="mdtp_circle_background">@color/mdtp_background_color</color>
+    <color name="mdtp_circle_color">#f5f5f5</color>
+    <color name="mdtp_line_background">#cccccc</color>
+    <color name="mdtp_ampm_text_color">@color/mdtp_numbers_text_color</color>
+    <color name="mdtp_done_text_color_normal">#ff212121</color>
+    <color name="mdtp_done_text_color_disabled">#cccccc</color>
+    <color name="mdtp_numbers_text_color">#ff212121</color>
+    <color name="mdtp_transparent_black">#7f000000</color>
+    <color name="mdtp_accent_color">#009688</color>
+    <color name="mdtp_accent_color_focused">#76ffffff</color>
+    <color name="mdtp_neutral_pressed">#33999999</color>
+    <color name="mdtp_accent_color_dark">#00796b</color>
+    <color name="mdtp_date_picker_text_normal">#0065b2</color>
+    <color name="mdtp_date_picker_text_highlighted">@color/mdtp_date_picker_text_normal</color>
+    <color name="mdtp_date_picker_text_disabled">#cccccc</color>
+    <color name="mdtp_date_picker_month_day">#CF4600</color>
+    <color name="mdtp_date_picker_view_animator_dark_theme">@color/mdtp_light_gray</color>
+    <color name="mdtp_date_picker_text_normal_dark_theme">@color/mdtp_white</color>
+    <color name="mdtp_date_picker_month_day_dark_theme">#b4b4b4</color>
+    <color name="mdtp_date_picker_text_disabled_dark_theme">#767676</color>
+    <color name="mdtp_date_picker_text_highlighted_dark_theme">@color/mdtp_date_picker_text_normal_dark_theme</color>
+    <color name="mdtp_calendar_header">@color/mdtp_accent_color_dark</color>
+    <color name="mdtp_date_picker_view_animator">@android:color/white</color>
+    <color name="mdtp_calendar_selected_date_text">#ffd1d2d4</color>
+    <color name="mdtp_button_color">@color/mdtp_accent_color</color>
+    <color name="mdtp_button_selected">#33969696</color>
+    <color name="mdtp_circle_background_dark_theme">#525252</color>
+    <color name="mdtp_red_focused">@color/mdtp_accent_color_dark</color>
+    <color name="mdtp_light_gray">#424242</color>
+    <color name="mdtp_dark_gray">#323232</color>
+    <color name="mdtp_line_dark">#808080</color>
+    <color name="mdtp_done_text_color_dark_normal">#ffffff</color>
+    <color name="mdtp_done_text_color_dark_disabled">#888888</color>
+    <color name="mdtp_done_disabled_dark">#bfbfbf</color>
+    <color name="colorButtonHolidayAccept">#1C42E8</color>
+
+    <color name="hint_text_color">#e9edf2</color>
+    <color name="disable_text_color">#9b9b9b</color>
+    <color name="colorBackgroundVerdeClaro">#daffdf</color>
+    <color name="colorBackgroundRosaClaro">#fdf3dc</color>
+
+    <color name="background_calendar_splice">#ededed</color>
+    <!-- Vacaciones: el selector de fechas tiene fondo blanco fijo, su texto no debe cambiar a blanco en modo oscuro -->
+    <color name="holidayPickerText">#000000</color>
+    <!-- Vacaciones: textos de acento/ayuda; en values-night se aclaran para que se lean sobre fondo gris -->
+    <color name="holidayAccentText">#1C42E8</color>
+    <color name="holidaySearchText">#0065b2</color>
+    <color name="holidayCounterText">#969696</color>
+    <color name="gray_checkbox_disable">#61000000</color>
+    <color name="holder_unselected_text_color">#5f6062</color>
+    <color name="dark_holiday">#000000</color>
+
+    <color name="text_color_header_gte">#333333</color>
+
+    <color name="show_code_color">#4ec5fc</color>
+
+    <color name="colorCoppelAmarillo">#F0D224</color>
+    <color name="mdtp_red">#009688</color>
+    <color name="colorButtonHolidayCancel">#EB5655</color>
+
+    <color name="text_color_question_calculator">#1e1e1e</color>
+    <color name="colorCheckCalculator">#6835b5</color>
+    <color name="colorBlueCalculator">#00599c</color>
+    <color name="colorGrayCalculator">#efefef</color>
+    <color name="yellow_calculator">#fedb31</color>
+    <color name="gray_calculator">#d5d5d6</color>
+    <color name="gray_divider_calculator">#dbdbdb</color>
+    <color name="gray_header">#838383</color>
+    <color name="background_calculator">#fafafa</color>
+    <color name="colorBlackCalculator">#323e48</color>
+
+    <!-- Interactive -->
+    <color name="primaryBubble">#1C42E8</color>
+    <color name="primaryPressBubble">#05297A</color>
+    <color name="secondaryBubble">#F3F3F3</color>
+    <color name="secondaryPressBubble">#DEDEDE</color>
+    <color name="errorBubble">#FF594D</color>
+    <color name="errorPressBubble">#C8180D</color>
+
+    <!-- Text -->
+    <color name="textBubble">#081754</color>
+    <color name="textSoftBubble">#4A4A4A</color>
+    <color name="textPrimaryBubble">#1C42E8</color>
+    <color name="textInactiveBubble">#8C8C8C</color>
+    <color name="textWhiteBubble">#FFFFFF</color>
+    <color name="textErrorBubble">#C8180D</color>
+    <color name="textWarningBubble">#CF4600</color>
+    <color name="textSuccessBubble">#2E8241</color>
+    <color name="textInfoBubble">#0062A5</color>
+    <color name="textBlack">#000000</color>
+    <color name="textSelectCalendar">#FFFFFF</color>
+    <color name="textTodayCalendar">#1C42E8</color>
+
+
+    <!-- Background -->
+    <color name="backgroundBodyBubble">#FFFFFF</color>
+    <color name="background0Bubble">#F3F3F3</color>
+    <color name="backgroundSplashBubble">#1C42E8</color>
+    <color name="backgroundErrorBubble">#FF594D</color>
+    <color name="backgroundSuccessBubble">#0ABF4F</color>
+    <color name="backgroundWarningBubble">#FFAE43</color>
+    <color name="backgroundInfoBubble">#1CA8F7</color>
+    <color name="backgroundInactiveBubble">#DEDEDE</color>
+
+    <!-- Icon -->
+    <color name="iconBubble">#081754</color>
+    <color name="iconSoftBubble">#4A4A4A</color>
+    <color name="iconInactiveBubble">#8C8C8C</color>
+    <color name="iconInvertBubble">#081754</color>
+    <color name="iconErrorBubble">#FF594D</color>
+    <color name="iconSuccessBubble">#0ABF4F</color>
+    <color name="iconWarningBubble">#FFAE43</color>
+    <color name="iconInfoBubble">#081754</color>
+
+    <!-- Border -->
+    <color name="borderBubble">#C9C9C9</color>
+    <color name="borderErrorBubble">#FF59D4</color>
+    <color name="borderSuccessBubble">#0ABF4F</color>
+    <color name="borderWarningBubble">#FFAE43</color>
+    <color name="borderInfoBubble">#1CA8F7</color>
+
+    <!-- Brand -->
+    <color name="coppelYellowBubble">#F0D224</color>
+    <color name="banCoppelBlueBubble">#05297A</color>
+    <color name="salesBubble">#C8180D</color>
+
+    <color name="backgroundSaving">#FFFFFF</color>
+
+    <color name="colorBackgroundBadge">#F0F0F0</color>
+
+    <color name="colorDragHandler">#9A9A9A</color>
+
+    <!-- weekcalendar colors (migrated from weekcalendar module) -->
+    <color name="textYear">#333333</color>
+
+
+    <!-- Substitutions -->
+    <color name="substitution_background">#F6F7F9</color>
+    <color name="substitution_surface">#FFFFFF</color>
+    <color name="substitution_surface_low">#F7F7F7</color>
+    <color name="substitution_primary">#004695</color>
+    <color name="substitution_primary_container">#1C42E8</color>
+    <color name="substitution_primary_fixed">#D6E3FF</color>
+    <color name="substitution_secondary_container">#F0D224</color>
+    <color name="substitution_secondary_fixed_soft">#FDF3DC</color>
+    <color name="substitution_secondary">#6E5E00</color>
+    <color name="substitution_on_surface">#4F4F4F</color>
+    <color name="substitution_on_surface_variant">#5F6062</color>
+    <color name="substitution_on_secondary_fixed_variant">#534600</color>
+    <color name="substitution_on_primary_fixed_variant">#00468B</color>
+    <color name="substitution_outline">#838282</color>
+    <color name="substitution_outline_variant">#D4D4D4</color>
+    <color name="substitution_security_bg">#DAFFDF</color>
+    <color name="substitution_white">#FFFFFF</color>
+    <!-- Fondo de los botones principales de suplencias (texto e icono blancos) -->
+    <color name="substitution_button_start">#004695</color>
+    <color name="substitution_button_end">#1C42E8</color>
+
+
+</resources>

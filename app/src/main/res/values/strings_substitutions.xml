@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="title_substitutions_toolbar">Gesti&#243;n de suplencias</string>
+    <string name="substitution_screen_title">Suplencias</string>
+    <string name="substitution_screen_subtitle">Asigna permisos para una suplencia temporal</string>
+    <string name="substitution_team_label">Equipos</string>
+    <string name="substitution_team_hint">Selecciona equipo comercial</string>
+    <string name="substitution_select_team">Seleccionar equipo</string>
+    <string name="substitution_employee_number_label">N&#250;mero de empleado</string>
+    <string name="substitution_employee_number_hint">Ej. 129384</string>
+    <string name="substitution_name_label">Nombre</string>
+    <string name="substitution_name_hint">Ingresa nombre completo</string>
+    <string name="substitution_position_label">Puesto</string>
+    <string name="substitution_position_hint">Cargo administrativo</string>
+    <string name="substitution_date_label">Tiempo</string>
+    <string name="substitution_date_hint">Selecciona una fecha</string>
+    <string name="substitution_select_date">Seleccionar fecha</string>
+    <string name="substitution_save_button">Guardar suplencia</string>
+    <string name="substitution_update_expiration_button">Actualizar expiraci&#243;n</string>
+    <string name="substitution_delete_permissions_button">Eliminar permisos</string>
+    <string name="substitution_information">Informaci&#243;n</string>
+    <string name="substitution_info_message">La suplencia se activar&#225; inmediatamente despu&#233;s de la confirmaci&#243;n y expirar&#225; autom&#225;ticamente en la fecha seleccionada.</string>
+    <string name="substitution_saved_message">Suplencia guardada</string>
+    <string name="substitution_save_error_message">No fue posible guardar la suplencia. C&#243;digo %1$d.</string>
+    <string name="substitution_duplicate_error_message">Este colaborador ya es tu suplente activo.</string>
+    <string name="substitution_network_error_message">Error al guardar la suplencia: %1$s</string>
+    <string name="substitution_update_error_message">No fue posible actualizar la expiraci&#243;n. C&#243;digo %1$d.</string>
+    <string name="substitution_update_network_error_message">Error al actualizar la expiraci&#243;n: %1$s</string>
+    <string name="substitution_delete_error_message">No fue posible eliminar la suplencia. C&#243;digo %1$d.</string>
+    <string name="substitution_delete_network_error_message">Error al eliminar la suplencia: %1$s</string>
+    <string name="substitution_departments_error_message">No fue posible cargar los equipos. C&#243;digo %1$d.</string>
+    <string name="substitution_departments_network_error_message">Error al cargar los equipos: %1$s</string>
+    <string name="substitution_current_error_message">No fue posible cargar la suplencia actual. C&#243;digo %1$d.</string>
+    <string name="substitution_current_network_error_message">Error al cargar la suplencia actual: %1$s</string>
+    <string name="substitution_workers_error_message">No fue posible cargar los colaboradores. C&#243;digo %1$d.</string>
+    <string name="substitution_workers_network_error_message">Error al cargar los colaboradores: %1$s</string>
+    <string name="substitution_delete_confirm_title">Atenci&#243;n</string>
+    <string name="substitution_delete_confirm_message">&#191;Quieres eliminar los permisos de suplencia de %1$s?</string>
+    <string name="substitution_update_confirm_title">Atenci&#243;n</string>
+    <string name="substitution_update_confirm_message">&#191;Quieres actualizar la expiraci&#243;n de la suplencia de %1$s?</string>
+    <string name="substitution_team_error">Selecciona un equipo</string>
+    <string name="substitution_employee_number_error">Ingresa el n&#250;mero de empleado</string>
+    <string name="substitution_name_error">Ingresa el nombre</string>
+    <string name="substitution_select_worker_error">Selecciona al colaborador de la lista de resultados</string>
+    <string name="substitution_position_error">Ingresa el puesto</string>
+    <string name="substitution_date_error">Selecciona la fecha</string>
+</resources>

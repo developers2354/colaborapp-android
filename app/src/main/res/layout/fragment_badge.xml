@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    app:cardCornerRadius="16dp"
+    >
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/frameLayoutBadge"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/colorBackgroundBadge"
+        tools:context=".views.fragments.badge.BadgeFragment">
+
+        <View
+            android:layout_width="60dp"
+            android:layout_height="5dp"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/drag_handle"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintLeft_toLeftOf="parent"
+            app:layout_constraintRight_toRightOf="parent"/>
+
+        <View
+            android:id="@+id/badge_shadow_wrapper"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_marginTop="-10dp"
+            android:layout_marginEnd="-5dp"
+            android:layout_marginBottom="-5dp"
+            android:layout_marginStart="5dp"
+            android:background="@drawable/badge_shadow_wrapper"
+            android:visibility="visible"
+            app:layout_constraintBottom_toBottomOf="@id/badge_cardImage"
+            app:layout_constraintEnd_toEndOf="@id/badge_cardImage"
+            app:layout_constraintStart_toStartOf="@id/badge_cardImage"
+            app:layout_constraintTop_toTopOf="@id/badge_cardImage" />
+
+
+        <androidx.cardview.widget.CardView
+            android:id="@+id/badge_cardImage"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:translationX="-2dp"
+            android:translationY="-4dp"
+            app:cardCornerRadius="20dp"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHeight_percent="0.8"
+            app:layout_constraintWidth_percent="0.9"
+            app:layout_constraintDimensionRatio="H,9:14" >
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
+
+                <ImageView
+                    android:id="@+id/badge_image"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:contentDescription="svg badge image"
+                    android:scaleType="fitXY"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    tools:src="@drawable/coppel_frente" />
+
+                <TextView
+                    android:id="@+id/textBadge_name"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="60dp"
+                    android:fontFamily="@font/sharpsansdispno2_bold"
+                    android:gravity="center"
+                    android:text="TEXT EXAMPLE"
+                    android:textColor="@color/primaryPressBubble"
+                    android:textSize="32dp"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintWidth_percent="0.70" />
+
+                <TextView
+                    android:id="@+id/textBadge_fullName"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="150dp"
+                    android:fontFamily="@font/monostenpro_regular"
+                    android:gravity="center"
+                    android:text="TEXT EXAMPLE"
+                    android:textColor="@color/primaryPressBubble"
+                    android:textSize="20dp"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintWidth_percent="0.8" />
+
+                <TextView
+                    android:id="@+id/textBadge_nss"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="-40dp"
+                    android:layout_marginBottom="70sp"
+                    android:fontFamily="@font/monostenpro_regular"
+                    android:gravity="center"
+                    android:rotation="90"
+                    android:text="00000000000"
+                    android:textColor="@color/primaryPressBubble"
+                    android:textSize="16dp"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintStart_toStartOf="parent" />
+
+                <TextView
+                    android:id="@+id/textBadge_number"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="-25dp"
+                    android:layout_marginTop="60dp"
+                    android:fontFamily="@font/monostenpro_regular"
+                    android:rotation="90"
+                    android:text="00000000"
+                    android:textColor="@color/primaryPressBubble"
+                    android:textSize="16dp"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+        </androidx.cardview.widget.CardView>
+
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+</androidx.cardview.widget.CardView>

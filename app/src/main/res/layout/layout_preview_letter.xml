@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/colorBackgroundCoppelBlanco"
+    android:paddingLeft="8dp"
+    android:paddingTop="8dp"
+    android:paddingRight="8dp"
+    android:paddingBottom="60dp"
+    tools:context=".views.fragments.PayrollVoucherFragment">
+
+    <TextView
+        android:id="@+id/header1"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentRight="true"
+        android:fontFamily="@font/lineto_circular_pro_medium"
+        android:gravity="right"
+        android:text="Culiacan sinaloa 23 de agosto de 2025"
+        android:textColor="@color/colorTextCoppelNegro"
+        android:textSize="12sp" />
+
+    <TextView
+        android:id="@+id/header2"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/header1"
+        android:layout_alignParentLeft="true"
+        android:layout_marginTop="20dp"
+        android:fontFamily="@font/lineto_circular_pro_medium"
+        android:gravity="left"
+        android:text="A QUIEN CORRESPONDA"
+        android:textColor="@color/colorTextCoppelNegro"
+        android:textSize="12sp" />
+
+    <TextView
+        android:id="@+id/body"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/header2"
+        android:layout_alignParentLeft="true"
+        android:layout_marginTop="20dp"
+        android:fontFamily="@font/lineto_circular_pro_medium"
+        android:gravity="left"
+        android:text="A QUIEN CORRESPONDA"
+        android:textColor="@color/colorTextCoppelNegro"
+        android:textSize="12sp" />
+
+    <TextView
+        android:id="@+id/footer1"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/body"
+        android:layout_alignParentLeft="true"
+        android:layout_marginTop="20dp"
+        android:fontFamily="@font/lineto_circular_pro_medium"
+        android:text="A QUIEN CORRESPONDA"
+        android:textColor="@color/colorTextCoppelNegro"
+        android:textSize="12sp" />
+
+    <TextView
+        android:id="@+id/footer2"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/footer1"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="20dp"
+        android:fontFamily="@font/lineto_circular_pro_medium"
+        android:gravity="center_horizontal"
+        android:text="A QUIEN CORRESPONDA"
+        android:textColor="@color/colorTextCoppelNegro"
+        android:textSize="12sp" />
+
+</RelativeLayout>

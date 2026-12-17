@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Medio dia de vacaciones en el calendario: mismo verde que el dia completo, solo borde -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <corners android:radius="@dimen/day_circle_radius" />
+    <stroke
+        android:width="2dp"
+        android:color="@color/backgroundSuccessBubble" />
+</shape>

@@ -1,0 +1,338 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/contentScroll"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/substitution_background"
+    android:clipToPadding="false"
+    android:fillViewport="true"
+    android:paddingLeft="20dp"
+    android:paddingTop="20dp"
+    android:paddingRight="20dp"
+    android:paddingBottom="24dp"
+    tools:context=".views.fragments.holidays.gte.substitutions.HolidaySubstitutionsFragment">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/substitution_screen_title"
+            android:textColor="@color/substitution_primary"
+            style="@style/TextBold26Coppel" />
+
+        <TextView
+            style="@style/TextBook14Coppel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/substitution_screen_subtitle"
+            android:textColor="@color/substitution_on_surface_variant" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:background="@drawable/bg_substitution_form_card"
+            android:elevation="2dp"
+            android:orientation="vertical"
+            android:padding="24dp">
+
+            <TextView
+                style="@style/TextBold12Coppel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:paddingStart="4dp"
+                android:text="@string/substitution_team_label"
+                android:textAllCaps="true"
+                android:textColor="@color/substitution_on_surface_variant" />
+
+            <LinearLayout
+                android:id="@+id/teamFieldContainer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_substitution_input"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:minHeight="56dp"
+                android:orientation="horizontal"
+                android:paddingStart="18dp"
+                android:paddingEnd="16dp">
+
+                <androidx.appcompat.widget.AppCompatAutoCompleteTextView
+                    android:id="@+id/teamDropdown"
+                    style="@style/TextBook14Coppel"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:background="@null"
+                    android:completionThreshold="1"
+                    android:dropDownVerticalOffset="8dp"
+                    android:hint="@string/substitution_team_hint"
+                    android:inputType="none"
+                    android:popupBackground="@drawable/bg_substitution_dropdown"
+                    android:paddingTop="16dp"
+                    android:paddingBottom="16dp"
+                    android:textColor="@color/substitution_on_surface"
+                    android:textColorHint="@color/substitution_outline" />
+
+                <androidx.appcompat.widget.AppCompatImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:contentDescription="@string/substitution_select_team"
+                    android:src="@drawable/ic_substitution_arrow_drop_down_24"
+                    app:tint="@color/substitution_outline" />
+            </LinearLayout>
+
+            <TextView
+                style="@style/TextBold12Coppel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:paddingStart="4dp"
+                android:text="@string/substitution_name_label"
+                android:textAllCaps="true"
+                android:textColor="@color/substitution_on_surface_variant" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_substitution_input"
+                android:gravity="center_vertical"
+                android:minHeight="56dp"
+                android:orientation="horizontal"
+                android:paddingStart="18dp"
+                android:paddingEnd="18dp">
+
+                <androidx.appcompat.widget.AppCompatAutoCompleteTextView
+                    android:id="@+id/nameInput"
+                    style="@style/TextBook14Coppel"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@null"
+                    android:completionThreshold="1"
+                    android:dropDownVerticalOffset="8dp"
+                    android:hint="@string/substitution_name_hint"
+                    android:inputType="textPersonName"
+                    android:maxLines="1"
+                    android:paddingTop="16dp"
+                    android:paddingBottom="16dp"
+                    android:popupBackground="@drawable/bg_substitution_dropdown"
+                    android:textColor="@color/substitution_on_surface"
+                    android:textColorHint="@color/substitution_outline" />
+            </LinearLayout>
+
+            <TextView
+                style="@style/TextBold12Coppel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:paddingStart="4dp"
+                android:text="@string/substitution_employee_number_label"
+                android:textAllCaps="true"
+                android:textColor="@color/substitution_on_surface_variant" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_substitution_input"
+                android:gravity="center_vertical"
+                android:minHeight="56dp"
+                android:orientation="horizontal"
+                android:paddingStart="18dp"
+                android:paddingEnd="18dp">
+
+                <androidx.appcompat.widget.AppCompatEditText
+                    android:id="@+id/employeeNumberInput"
+                    style="@style/TextBook14Coppel"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@null"
+                    android:hint="@string/substitution_employee_number_hint"
+                    android:inputType="number"
+                    android:maxLines="1"
+                    android:paddingTop="16dp"
+                    android:paddingBottom="16dp"
+                    android:textColor="@color/substitution_on_surface"
+                    android:textColorHint="@color/substitution_outline" />
+            </LinearLayout>
+
+            <TextView
+                style="@style/TextBold12Coppel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:paddingStart="4dp"
+                android:text="@string/substitution_position_label"
+                android:textAllCaps="true"
+                android:textColor="@color/substitution_on_surface_variant" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_substitution_input"
+                android:gravity="center_vertical"
+                android:minHeight="56dp"
+                android:orientation="horizontal"
+                android:paddingStart="18dp"
+                android:paddingEnd="18dp">
+
+                <androidx.appcompat.widget.AppCompatEditText
+                    android:id="@+id/positionInput"
+                    style="@style/TextBook14Coppel"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@null"
+                    android:hint="@string/substitution_position_hint"
+                    android:inputType="textCapWords"
+                    android:maxLines="1"
+                    android:paddingTop="16dp"
+                    android:paddingBottom="16dp"
+                    android:textColor="@color/substitution_on_surface"
+                    android:textColorHint="@color/substitution_outline" />
+            </LinearLayout>
+
+            <TextView
+                style="@style/TextBold12Coppel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:paddingStart="4dp"
+                android:text="@string/substitution_date_label"
+                android:textAllCaps="true"
+                android:textColor="@color/substitution_on_surface_variant" />
+
+            <LinearLayout
+                android:id="@+id/dateFieldContainer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_substitution_input"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:minHeight="56dp"
+                android:orientation="horizontal"
+                android:paddingStart="18dp"
+                android:paddingEnd="16dp">
+
+                <androidx.appcompat.widget.AppCompatEditText
+                    android:id="@+id/timeInput"
+                    style="@style/TextBook14Coppel"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:background="@null"
+                    android:clickable="true"
+                    android:focusable="false"
+                    android:hint="@string/substitution_date_hint"
+                    android:inputType="none"
+                    android:maxLines="1"
+                    android:paddingTop="16dp"
+                    android:paddingBottom="16dp"
+                    android:textColor="@color/substitution_on_surface"
+                    android:textColorHint="@color/substitution_outline" />
+
+                <androidx.appcompat.widget.AppCompatImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:contentDescription="@string/substitution_select_date"
+                    android:src="@drawable/ic_substitution_calendar_24"
+                    app:tint="@color/substitution_outline" />
+            </LinearLayout>
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/saveButton"
+                style="@style/ButtonCoppel"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:layout_marginTop="24dp"
+                android:background="@drawable/bg_substitution_primary_button"
+                android:drawableStart="@drawable/ic_substitution_save_24"
+                android:drawablePadding="12dp"
+                android:gravity="center"
+                android:paddingLeft="24dp"
+                android:paddingRight="24dp"
+                android:text="@string/substitution_save_button"
+                android:textAllCaps="false"
+                android:textColor="@color/substitution_white" />
+
+            <LinearLayout
+                android:id="@+id/activeSubstitutionActions"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/updateExpirationButton"
+                    style="@style/ButtonCoppel"
+                    android:layout_width="match_parent"
+                    android:layout_height="56dp"
+                    android:background="@drawable/bg_substitution_primary_button"
+                    android:drawableStart="@drawable/ic_substitution_calendar_24"
+                    android:drawablePadding="12dp"
+                    android:gravity="center"
+                    android:paddingLeft="24dp"
+                    android:paddingRight="24dp"
+                    android:text="@string/substitution_update_expiration_button"
+                    android:textAllCaps="false"
+                    android:textColor="@color/substitution_white" />
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/deletePermissionsButton"
+                    style="@style/ButtonCoppel"
+                    android:layout_width="match_parent"
+                    android:layout_height="56dp"
+                    android:layout_marginTop="12dp"
+                    android:background="@drawable/bg_substitution_delete_button"
+                    android:drawableStart="@drawable/ic_substitution_delete_24"
+                    android:drawablePadding="12dp"
+                    android:gravity="center"
+                    android:paddingLeft="24dp"
+                    android:paddingRight="24dp"
+                    android:text="@string/substitution_delete_permissions_button"
+                    android:textAllCaps="false"
+                    android:textColor="@color/substitution_white" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:background="@drawable/bg_substitution_info_card"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="20dp">
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:contentDescription="@string/substitution_information"
+                android:src="@drawable/ic_substitution_info_24"
+                app:tint="@color/substitution_secondary" />
+
+            <TextView
+                style="@style/TextBook14Coppel"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_weight="1"
+                android:lineSpacingExtra="2dp"
+                android:text="@string/substitution_info_message"
+                android:textColor="@color/substitution_on_secondary_fixed_variant" />
+        </LinearLayout>
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

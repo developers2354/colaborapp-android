@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/colorBackgroundFragments"
+    android:paddingTop="20dp"
+    android:paddingBottom="20dp"
+    tools:context=".views.fragments.PayrollVoucherFragment">
+
+    <TextView
+        android:id="@+id/titleLetters"
+        style="@style/TextBold20Coppel"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:paddingLeft="20dp"
+        android:paddingRight="20dp"
+        android:text="@string/title_choose_holiday"
+        android:textColor="@color/textPrimaryBubble" />
+
+    <androidx.cardview.widget.CardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/titleLetters"
+        android:layout_marginTop="20dp"
+        android:layout_marginBottom="40dp"
+        app:cardBackgroundColor="@color/colorBackgroundCoppelBlanco"
+        app:cardCornerRadius="1dp"
+        app:cardElevation="8dp">
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="30dp">
+
+            <LinearLayout
+                android:id="@+id/schedulelayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_margin="20dp"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingTop="8dp">
+
+                    <RelativeLayout
+                        android:id="@+id/dateStartHolidayLayout"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginRight="8dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/background_bottom_line"
+                        android:clickable="true">
+
+                        <TextView
+                            android:id="@+id/dateStartHolidayLabel"
+                            style="@style/TextMedium12Coppel"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:gravity="center"
+                            android:text="@string/date_start_holiday"
+                            android:textColor="@color/textBubble" />
+
+                        <TextView
+                            android:id="@+id/dateStartHoliday"
+                            style="@style/TextBook14Coppel"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_below="@+id/dateStartHolidayLabel"
+                            android:layout_marginTop="6dp"
+                            android:gravity="center"
+                            android:hint="@string/start_day_hint"
+                            android:textColor="@color/colorTextCoppelNegro" />
+
+                        <ImageView
+                            android:layout_width="30dp"
+                            android:layout_height="30dp"
+                            android:layout_alignParentRight="true"
+                            android:layout_centerVertical="true"
+                            app:srcCompat="@drawable/ic_down_arrow_blue" />
+
+                    </RelativeLayout>
+
+                    <RelativeLayout
+                        android:id="@+id/dateEndHolidayLayout"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+                        android:layout_marginRight="8dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/background_bottom_line"
+                        android:clickable="true">
+
+                        <TextView
+                            android:id="@+id/dateEndHolidayLabel"
+                            style="@style/TextMedium12Coppel"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:gravity="center"
+                            android:text="@string/date_end_holiday"
+                            android:textColor="@color/textBubble" />
+
+                        <TextView
+                            android:id="@+id/dateEndHoliday"
+                            style="@style/TextBook14Coppel"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_below="@+id/dateEndHolidayLabel"
+                            android:layout_marginTop="6dp"
+                            android:gravity="center"
+                            android:hint="@string/start_hour"
+                            android:textColor="@color/colorTextCoppelNegro" />
+
+                        <ImageView
+                            android:layout_width="30dp"
+                            android:layout_height="30dp"
+                            android:layout_alignParentRight="true"
+                            android:layout_centerVertical="true"
+                            app:srcCompat="@drawable/ic_down_arrow_blue" />
+
+                    </RelativeLayout>
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+        </RelativeLayout>
+
+    </androidx.cardview.widget.CardView>
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/btnNext"
+        style="@style/ButtonCoppel"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:layout_alignParentBottom="true"
+        android:layout_marginLeft="45dp"
+        android:layout_marginRight="45dp"
+        android:background="@drawable/background_blue_rounded"
+        android:text="@string/next"
+        android:textAllCaps="false"
+        android:textColor="@android:color/white" />
+
+</RelativeLayout>

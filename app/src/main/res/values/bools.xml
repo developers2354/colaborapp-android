@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- mdtp bools (migrated from componentCalendar/library modules) -->
+    <bool name="mdtp_title_all_caps">true</bool>
+</resources>

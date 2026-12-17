@@ -1,0 +1,68 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+  <path
+      android:pathData="M9.251,17.502C12.151,17.502 14.502,15.151 14.502,12.251C14.502,9.351 12.151,7 9.251,7C6.351,7 4,9.351 4,12.251C4,15.151 6.351,17.502 9.251,17.502Z"
+      android:fillColor="#1CA8F7"/>
+  <path
+      android:pathData="M10,44.323H27.514L37,34.289C36.209,33.316 34.045,31.954 31.709,34.289C29.374,36.625 27.209,38.911 26.419,39.762H19.669"
+      android:strokeLineJoin="round"
+      android:strokeWidth="2"
+      android:fillColor="#00000000"
+      android:strokeColor="#ffffff"
+      android:strokeLineCap="round"/>
+  <path
+      android:pathData="M10.182,37.208H12.188C13.283,35.749 16.384,34.459 20.033,35.749C21.493,35.749 22.405,35.749 23.682,35.749C25.938,35.749 26.418,38.838 24.594,39.75"
+      android:strokeLineJoin="round"
+      android:strokeWidth="2"
+      android:fillColor="#00000000"
+      android:strokeColor="#ffffff"
+      android:strokeLineCap="round"/>
+  <path
+      android:pathData="M25,29L22.593,31.468L13.078,21.952C11.039,19.982 9,17.603 9,14.476C9,12.493 9.788,10.592 11.19,9.19C12.592,7.788 14.493,7 16.476,7C18.869,7 20.554,7.68 22.593,9.719C24.632,7.68 26.318,7 28.71,7C29.806,7.001 30.889,7.244 31.881,7.71C32.873,8.176 33.751,8.855 34.451,9.698C35.152,10.541 35.659,11.528 35.935,12.588C36.212,13.649 36.135,15.422 35.935,16.5"
+      android:strokeLineJoin="round"
+      android:strokeWidth="2.22382"
+      android:fillColor="#00000000"
+      android:strokeColor="#ffffff"
+      android:strokeLineCap="round"/>
+  <path
+      android:pathData="M28.4,17.467C28.444,17.643 28.511,17.843 28.61,18.065C28.714,18.296 28.932,18.444 29.242,18.533C29.634,18.645 30.087,18.645 30.508,18.567C31.6,18.367 32.055,17.467 32.055,16.568C32.055,16.445 32.055,15.159 32.055,15"
+      android:strokeWidth="2.13333"
+      android:fillColor="#00000000"
+      android:strokeColor="#ffffff"
+      android:strokeLineCap="round"/>
+  <path
+      android:pathData="M27.111,24.366C27.33,24.006 27.799,23.892 28.159,24.111C28.663,24.418 29.253,24.592 29.862,24.592C30.471,24.592 31.061,24.418 31.566,24.111C31.925,23.892 32.394,24.006 32.613,24.366C32.832,24.726 32.718,25.194 32.358,25.413C31.624,25.86 30.761,26.117 29.862,26.117C28.963,26.117 28.1,25.86 27.366,25.413C27.006,25.194 26.892,24.726 27.111,24.366Z"
+      android:strokeLineJoin="round"
+      android:strokeWidth="0.533333"
+      android:fillColor="#ffffff"
+      android:strokeColor="#ffffff"
+      android:strokeLineCap="round"/>
+  <path
+      android:pathData="M33.299,21.787C33.299,22.222 32.947,22.575 32.512,22.575C32.077,22.575 31.725,22.222 31.725,21.787C31.725,21.353 32.077,21 32.512,21C32.947,21 33.299,21.353 33.299,21.787Z"
+      android:fillColor="#ffffff"/>
+  <path
+      android:pathData="M28.575,21.787C28.575,22.222 28.222,22.575 27.787,22.575C27.353,22.575 27,22.222 27,21.787C27,21.353 27.353,21 27.787,21C28.222,21 28.575,21.353 28.575,21.787Z"
+      android:fillColor="#ffffff"/>
+  <path
+      android:pathData="M33.299,21.787C33.299,22.222 32.947,22.575 32.512,22.575C32.077,22.575 31.725,22.222 31.725,21.787C31.725,21.353 32.077,21 32.512,21C32.947,21 33.299,21.353 33.299,21.787Z"
+      android:strokeLineJoin="round"
+      android:strokeWidth="0.533333"
+      android:fillColor="#00000000"
+      android:strokeColor="#ffffff"
+      android:strokeLineCap="round"/>
+  <path
+      android:pathData="M28.575,21.787C28.575,22.222 28.222,22.575 27.787,22.575C27.353,22.575 27,22.222 27,21.787C27,21.353 27.353,21 27.787,21C28.222,21 28.575,21.353 28.575,21.787Z"
+      android:strokeLineJoin="round"
+      android:strokeWidth="0.533333"
+      android:fillColor="#00000000"
+      android:strokeColor="#ffffff"
+      android:strokeLineCap="round"/>
+  <path
+      android:pathData="M30,22m-8,0a8,8 0,1 1,16 0a8,8 0,1 1,-16 0"
+      android:strokeWidth="2"
+      android:fillColor="#00000000"
+      android:strokeColor="#ffffff"/>
+</vector>

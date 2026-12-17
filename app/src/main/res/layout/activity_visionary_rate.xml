@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:context=".presentation.visionary_detail.visionary_rate.VisionaryRateActivity">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <com.google.android.material.appbar.AppBarLayout
+            android:id="@+id/aplToolbar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <androidx.appcompat.widget.Toolbar
+                android:id="@+id/toolbar"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                tools:title="@string/app_name" />
+        </com.google.android.material.appbar.AppBarLayout>
+
+        <androidx.coordinatorlayout.widget.CoordinatorLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical">
+
+                <ImageView
+                    android:id="@+id/iv_icon"
+                    android:layout_width="@dimen/visionary_rate_icon_size"
+                    android:layout_height="@dimen/visionary_rate_icon_size"
+                    android:layout_gravity="center_horizontal"
+                    android:layout_marginTop="@dimen/vertical_margin"
+                    android:contentDescription="@null"
+                    tools:src="@drawable/ic_visionary_rate_dislike" />
+
+                <TextView
+                    android:id="@+id/tv_title"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/lateral_margin"
+                    android:layout_marginTop="@dimen/vertical_margin"
+                    android:textColor="@color/textPrimaryBubble"
+                    style="@style/TextBold20Coppel"
+                    android:textStyle="bold"
+                    tools:text="@string/visionary_rate_title_like" />
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rv_options"
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_marginVertical="@dimen/half_vertical_margin"
+                    android:layout_weight="1"
+                    tools:itemCount="1"
+                    tools:listitem="@layout/view_holder_rate_option" />
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/btn_action"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/big_button_height"
+                    android:background="@color/primaryBubble"
+                    android:text="@string/visionary_rate_action"
+                    android:textAllCaps="false"
+                    style="@style/ButtonCoppel"
+                    android:textColor="@android:color/white" />
+
+            </LinearLayout>
+
+            <ProgressBar
+                android:id="@+id/pb_loader"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:visibility="gone" />
+
+        </androidx.coordinatorlayout.widget.CoordinatorLayout>
+
+    </LinearLayout>
+
+</layout>

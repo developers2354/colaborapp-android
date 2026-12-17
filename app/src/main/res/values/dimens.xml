@@ -1,0 +1,178 @@
+<resources>
+
+
+    <!-- MARGIN -->
+    <dimen name="half_lateral_margin">8dp</dimen>
+    <dimen name="lateral_margin">16dp</dimen>
+    <dimen name="double_lateral_margin">32dp</dimen>
+    <dimen name="half_vertical_margin">14dp</dimen>
+    <dimen name="vertical_margin">28dp</dimen>
+    <dimen name="double_vertical_margin">56dp</dimen>
+    <!-- ICONS -->
+    <dimen name="back_icon_toolbar">38dp</dimen>
+    <dimen name="poll_icon_toolbar">38dp</dimen>
+
+    <dimen name="margin_doble">25dp</dimen>
+    <dimen name="margin_regular">30dp</dimen>
+    <dimen name="margin_big">24dp</dimen>
+    <dimen name="margin_medium">12dp</dimen>
+    <!-- Botones -->
+    <dimen name="height_btns">56dp</dimen>
+    <dimen name="generic_padig">8dp</dimen>
+    <dimen name="push_snackbar_height">80dp</dimen>
+    <dimen name="padding_push_snackbar">12dp</dimen>
+
+    <dimen name="margin_general">20dp</dimen>
+    <dimen name="visionary_rate_icon_size">120dp</dimen>
+    <dimen name="rate_option_height">68dp</dimen>
+    <dimen name="view_holder_rate_option_check_icon_size">18dp</dimen>
+    <dimen name="big_button_height">60dp</dimen>
+    <dimen name="image_profile_size">56dp</dimen>
+    <dimen name="small_vertical_margin">4dp</dimen>
+    <dimen name="profile_action_height">56dp</dimen>
+    <dimen name="view_holder_fingerprint_height">72dp</dimen>
+    <dimen name="view_holder_fingerprint_image_size">40dp</dimen>
+
+    <integer name="anim_length">3000</integer>
+    <integer name="anim_length_half">1500</integer>
+
+<!--    Mi movements-->
+    <dimen name="item_movements_height">70dp</dimen>
+    <dimen name="traslation_z">50dp</dimen>
+    <dimen name="card_elevation">2dp</dimen>
+    <dimen name="separation_component">5dp</dimen>
+
+    <dimen name="day_circle_radius">120dp</dimen>
+    <dimen name="day_circle_stroke_width">1dp</dimen>
+
+    <!--    Calculator-->
+    <dimen name="title_top_calculator">92dp</dimen>
+    <dimen name="title_sides_calculator">46dp</dimen>
+    <dimen name="title_privacy_calculator">38dp</dimen>
+    <dimen name="title_dialog_privacy_top_calculator">20dp</dimen>
+    <dimen name="image_dialog_help_top_calculator">20dp</dimen>
+    <dimen name="foot_dialog_help_top_calculator">20dp</dimen>
+    <dimen name="foot_dialog_help_sides_calculator">37dp</dimen>
+    <dimen name="subtitle_dialog_help_top_calculator">20dp</dimen>
+    <dimen name="subtitle_dialog_help_sides_calculator">37dp</dimen>
+    <dimen name="title_dialog_privacy_sides_calculator">24dp</dimen>
+    <dimen name="text_dialog_privacy_top_calculator">18dp</dimen>
+    <dimen name="text_dialog_privacy_sides_calculator">24dp</dimen>
+    <dimen name="text_privacy_top_calculator">30dp</dimen>
+    <dimen name="text_privacy_sides_calculator">24dp</dimen>
+    <dimen name="subtitle_sides_calculator">36dp</dimen>
+    <dimen name="image_top_calculator">30dp</dimen>
+    <dimen name="image_sides_calculator">88dp</dimen>
+    <dimen name="checkbox_top_calculator">20dp</dimen>
+    <dimen name="checkbox_sides_calculator">49dp</dimen>
+    <dimen name="button_sides_calculator">55dp</dimen>
+    <dimen name="button_sides_dialog_calculator">32dp</dimen>
+    <dimen name="button_bottom_dialog_calculator">30dp</dimen>
+    <dimen name="separation_separator_top_calculator">37dp</dimen>
+    <dimen name="separation_separator_sides_calculator">40dp</dimen>
+    <dimen name="separation_title_calculator">92dp</dimen>
+    <dimen name="title_dashboard_top_calculator">16dp</dimen>
+    <dimen name="title_dashboard_sides_calculator">64dp</dimen>
+    <dimen name="section_information_dashboard_top_calculator">20dp</dimen>
+    <dimen name="section_information_month_top_calculator">24dp</dimen>
+    <dimen name="section_information_text_dashboard_top_calculator">16dp</dimen>
+    <dimen name="section_information_text_dashboard_sides_calculator">24dp</dimen>
+    <dimen name="section_information_dashboard_sides_calculator">24dp</dimen>
+    <dimen name="text_dashboard_top_information">16dp</dimen>
+    <dimen name="text_dashboard_sides_information">16dp</dimen>
+    <dimen name="edith_dashboard_top_information">4dp</dimen>
+    <dimen name="cardView_dashboard_top_information">16dp</dimen>
+    <dimen name="cardView_dashboard_sides_information">10dp</dimen>
+    <dimen name="textView_dashboard_top_information">10dp</dimen>
+    <dimen name="textView_dashboard_sides_information">40dp</dimen>
+    <dimen name="button_dashboard_top_information">32dp</dimen>
+    <dimen name="button_dashboard_sides_information">55dp</dimen>
+    <dimen name="button_dashboard_bottom_information">64dp</dimen>
+    <dimen name="buttons_bottom_sheet_sides_calculator">24dp</dimen>
+    <dimen name="buttons_bottom_sheet_top_calculator">16dp</dimen>
+    <dimen name="text_information_salary_sides_calculator">21dp</dimen>
+    <dimen name="text_optional_information_sides_calculator">21dp</dimen>
+    <dimen name="container_information_salary_sides_calculator">16dp</dimen>
+
+    <dimen name="title_dialog_score_calculator_sides">24dp</dimen>
+    <dimen name="question_dialog_score_calculator_sides">24dp</dimen>
+    <dimen name="question_dialog_score_calculator_top">18dp</dimen>
+    <dimen name="item_dialog_score_calculator_top">30dp</dimen>
+    <dimen name="button_dialog_score_calculator_top">32dp</dimen>
+    <dimen name="comment_dialog_score_calculator_top">4dp</dimen>
+
+    <!-- CollapsibleCalendarView -->
+    <dimen name="ccv_title_bar_button_width">36dp</dimen>
+    <dimen name="ccv_title_bar_button_height">36dp</dimen>
+    <dimen name="ccv_day_circle_width">24dp</dimen>
+    <dimen name="ccv_day_circle_height">24dp</dimen>
+
+    <!-- mdtp dimens (migrated from componentCalendar/library modules) -->
+    <item name="mdtp_circle_radius_multiplier" format="float" type="string" translatable="false">0.82</item>
+    <item name="mdtp_circle_radius_multiplier_24HourMode" format="float" type="string" translatable="false">0.85</item>
+    <item name="mdtp_selection_radius_multiplier" format="float" type="string" translatable="false">0.16</item>
+    <item name="mdtp_ampm_circle_radius_multiplier" format="float" type="string" translatable="false">0.22</item>
+    <item name="mdtp_numbers_radius_multiplier_normal" format="float" type="string" translatable="false">0.81</item>
+    <item name="mdtp_numbers_radius_multiplier_inner" format="float" type="string" translatable="false">0.60</item>
+    <item name="mdtp_numbers_radius_multiplier_outer" format="float" type="string" translatable="false">0.83</item>
+    <item name="mdtp_text_size_multiplier_normal" format="float" type="string" translatable="false">0.12</item>
+    <item name="mdtp_text_size_multiplier_inner" format="float" type="string" translatable="false">0.11</item>
+    <item name="mdtp_text_size_multiplier_outer" format="float" type="string" translatable="false">0.08</item>
+    <item name="mdtp_text_size_multiplier_inner_v2" format="float" type="string" translatable="false">0.08</item>
+    <item name="mdtp_text_size_multiplier_outer_v2" format="float" type="string" translatable="false">0.11</item>
+    <dimen name="mdtp_time_label_size">54dp</dimen>
+    <dimen name="mdtp_time_label_subscript_size">30dp</dimen>
+    <dimen name="mdtp_time_label_shift">-12dp</dimen>
+    <dimen name="mdtp_extra_time_label_margin">-30dp</dimen>
+    <dimen name="mdtp_ampm_label_size">16dp</dimen>
+    <dimen name="mdtp_done_label_size">14sp</dimen>
+    <dimen name="mdtp_ampm_left_padding">6dip</dimen>
+    <dimen name="mdtp_separator_padding">4dip</dimen>
+    <dimen name="mdtp_header_height">96dip</dimen>
+    <dimen name="mdtp_footer_height">48dip</dimen>
+    <dimen name="mdtp_minimum_margin_sides">48dip</dimen>
+    <dimen name="mdtp_minimum_margin_top_bottom">24dip</dimen>
+    <dimen name="mdtp_picker_dimen">270dip</dimen>
+    <dimen name="mdtp_time_picker_height">300dip</dimen>
+    <dimen name="mdtp_date_picker_component_width">270dp</dimen>
+    <dimen name="mdtp_date_picker_component_width_v2">290dp</dimen>
+    <dimen name="mdtp_date_picker_header_width">@dimen/mdtp_date_picker_component_width</dimen>
+    <dimen name="mdtp_date_picker_header_height">-2dp</dimen>
+    <dimen name="mdtp_date_picker_title_height">30dp</dimen>
+    <dimen name="mdtp_date_picker_title_padding">9dp</dimen>
+    <dimen name="mdtp_selected_calendar_layout_height">155dp</dimen>
+    <dimen name="mdtp_selected_date_height">140dp</dimen>
+    <dimen name="mdtp_date_picker_view_animator_height">252dp</dimen>
+    <dimen name="mdtp_date_picker_view_animator_height_v2">320dp</dimen>
+    <dimen name="mdtp_date_picker_view_animator_padding">8dp</dimen>
+    <dimen name="mdtp_date_picker_view_animator_padding_v2">16dp</dimen>
+    <dimen name="mdtp_date_picker_view_animator_padding_bottom_v2">6dp</dimen>
+    <dimen name="mdtp_date_picker_view_animator_month_header_margin_v2">8dp</dimen>
+    <dimen name="mdtp_done_button_height">42dp</dimen>
+    <dimen name="mdtp_month_list_item_header_height">56dp</dimen>
+    <dimen name="mdtp_month_list_item_header_height_v2">64dp</dimen>
+    <dimen name="mdtp_month_day_label_text_size">14sp</dimen>
+    <dimen name="mdtp_day_number_select_circle_radius">16dp</dimen>
+    <dimen name="mdtp_day_number_select_circle_radius_v2">16dp</dimen>
+    <dimen name="mdtp_day_highlight_circle_radius">2dp</dimen>
+    <dimen name="mdtp_day_highlight_circle_margin">5dp</dimen>
+    <dimen name="mdtp_month_select_circle_radius">45dp</dimen>
+    <dimen name="mdtp_selected_date_year_size">25dp</dimen>
+    <dimen name="mdtp_selected_date_day_size">70dp</dimen>
+    <dimen name="mdtp_selected_date_month_size">25dp</dimen>
+    <dimen name="mdtp_date_picker_header_text_size">12dp</dimen>
+    <dimen name="mdtp_time_picker_header_text_size">12dp</dimen>
+    <dimen name="mdtp_month_label_size">14sp</dimen>
+    <dimen name="mdtp_day_number_size">12sp</dimen>
+    <dimen name="mdtp_year_label_height">64dp</dimen>
+    <dimen name="mdtp_year_label_text_size">22dp</dimen>
+    <dimen name="mdtp_datepicker_selection_text_size">30sp</dimen>
+    <dimen name="mdtp_datepicker_year_selection_text_size">16sp</dimen>
+    <dimen name="mdtp_material_button_height">48dp</dimen>
+    <dimen name="mdtp_material_button_textsize">14sp</dimen>
+    <dimen name="mdtp_material_button_minwidth">64dp</dimen>
+    <dimen name="mdtp_material_button_textpadding_horizontal">8dp</dimen>
+    <!-- weekcalendar dimens -->
+    <dimen name="day_text_wh">36dp</dimen>
+</resources>
+

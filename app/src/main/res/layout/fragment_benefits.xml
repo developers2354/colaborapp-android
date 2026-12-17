@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/backgroundBodyBubble"
+    android:paddingTop="20dp"
+    tools:context=".views.fragments.PayrollVoucherFragment">
+
+    <include layout="@layout/view_connection_error"
+        android:id="@+id/errorView"/>
+
+    <RelativeLayout
+        android:id="@+id/ctlContent"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <RelativeLayout
+            android:id="@+id/layoutChangeCity"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_alignStart="@+id/cardViewSearch"
+            android:layout_alignEnd="@+id/cardViewSearch"
+            android:layout_alignParentTop="true"
+            android:layout_marginBottom="10dp"
+            android:gravity="center">
+
+            <TextView
+                android:id="@+id/txtCity"
+                style="@style/TextBook14Coppel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerVertical="true"
+                android:padding="4dp"
+                android:text="@string/are_you_in_culiacan"
+                android:textColor="@color/colorTextGrayDark" />
+
+            <TextView
+                android:id="@+id/titleChangeCity"
+                style="@style/TextMedium14Coppel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentRight="true"
+                android:layout_centerVertical="true"
+                android:padding="4dp"
+                android:text="@string/change_city"
+                android:textColor="@color/colorSecondBlueCoppel" />
+
+        </RelativeLayout>
+
+        <androidx.cardview.widget.CardView
+            android:id="@+id/cardViewSearch"
+            android:layout_width="match_parent"
+            android:layout_height="40dp"
+            android:layout_below="@+id/layoutChangeCity"
+            android:layout_marginLeft="@dimen/margin_general"
+            android:layout_marginTop="@dimen/margin_general"
+            android:layout_marginRight="@dimen/margin_general"
+            app:cardBackgroundColor="@color/colorBackgroundCoppelBlanco"
+            app:cardCornerRadius="4dp"
+            app:cardElevation="8dp">
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <ImageView
+                    android:id="@+id/iconSearch"
+                    android:layout_width="38dp"
+                    android:layout_height="38dp"
+                    android:layout_centerVertical="true"
+                    android:padding="4dp"
+                    android:src="@drawable/icon_search" />
+
+                <EditText
+                    android:id="@+id/edtSearch"
+                    style="@style/TextBook14Coppel"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_centerVertical="true"
+                    android:layout_toRightOf="@+id/iconSearch"
+                    android:background="@null"
+                    android:gravity="center_vertical"
+                    android:hint="@string/hint_search"
+                    android:imeOptions="actionSearch"
+                    android:importantForAutofill="no"
+                    android:inputType="text"
+                    android:lines="1"
+                    android:longClickable="false"
+                    android:textColor="@color/textBlack"
+                    android:textColorHint="@color/textBlack" />
+
+            </RelativeLayout>
+
+        </androidx.cardview.widget.CardView>
+
+        <TextView
+            android:id="@+id/errorMessage"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/cardViewSearch"
+            android:layout_alignParentRight="true"
+            android:layout_marginRight="20dp"
+            android:fontFamily="@font/lineto_circular_pro_medium"
+            android:padding="4dp"
+            android:text="@string/error_empty_search"
+            android:textColor="@color/colorRed"
+            android:textSize="11sp"
+            android:visibility="invisible" />
+
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rcvBenefits"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_below="@+id/errorMessage"
+            android:layout_alignStart="@+id/cardViewSearch"
+            android:layout_alignEnd="@+id/cardViewSearch" />
+
+        <FrameLayout
+            android:id="@+id/contentFragment"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_below="@+id/errorMessage"
+            android:layout_alignStart="@+id/cardViewSearch"
+            android:layout_alignEnd="@+id/cardViewSearch"  />
+
+    </RelativeLayout>
+
+</RelativeLayout>

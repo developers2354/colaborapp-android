@@ -1,0 +1,35 @@
+package com.coppel.rhconecta.dev.views.calendar.collapsible.view;
+
+import android.content.Context;
+import android.util.AttributeSet;
+import android.view.MotionEvent;
+import android.widget.ScrollView;
+
+/**
+ * ScrollView that does not intercept touch events, allowing the parent to handle them.
+ * Migrated from collapsiblecalendarview library to app module.
+ */
+public class LockScrollView extends ScrollView {
+
+    public LockScrollView(Context context) {
+        super(context);
+    }
+
+    public LockScrollView(Context context, AttributeSet attrs) {
+        super(context, attrs);
+    }
+
+    public LockScrollView(Context context, AttributeSet attrs, int defStyleAttr) {
+        super(context, attrs, defStyleAttr);
+    }
+
+    @Override
+    public boolean onInterceptTouchEvent(MotionEvent ev) {
+        return false;
+    }
+
+    @Override
+    public boolean onTouchEvent(MotionEvent ev) {
+        return false;
+    }
+}

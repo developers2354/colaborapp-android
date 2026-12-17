@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/containerDialog"
+    android:layout_width="match_parent"
+    android:layout_height="320dp"
+    android:background="@color/colorPrimaryCoppelAzul2"
+    android:orientation="vertical"
+    android:paddingLeft="16dp"
+    android:paddingRight="16dp"
+    android:paddingTop="16dp">
+
+    <ImageView
+        android:id="@+id/imgClose"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:layout_alignParentRight="true"
+        android:layout_marginRight="32dp"
+        android:layout_marginTop="8dp"
+        android:scaleType="fitCenter"
+        android:visibility="gone"
+        app:srcCompat="@drawable/ic_close_black_36dp" />
+
+    <ImageView
+        android:id="@+id/imgIconDialog"
+        android:layout_width="match_parent"
+        android:layout_height="132dp"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="40dp"
+        android:scaleType="fitCenter"
+        app:srcCompat="@drawable/ic_info_outline_white_36dp" />
+
+    <TextView
+        android:id="@+id/text_dialog"
+        android:layout_width="181dp"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/imgIconDialog"
+        android:layout_centerHorizontal="true"
+        android:layout_marginLeft="4dp"
+        android:layout_marginRight="4dp"
+        android:layout_marginTop="20dp"
+        android:gravity="center_horizontal"
+        style="@style/TextBook14Coppel"
+        android:text="Tu encuesta se envió con éxito"
+        android:textColor="@color/colorSecundaryCoppelBlanco"/>
+
+    <TextView
+        android:id="@+id/text_dialog2"
+        android:layout_width="181dp"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/text_dialog"
+        android:layout_centerHorizontal="true"
+        android:layout_marginBottom="20dp"
+        android:layout_marginLeft="4dp"
+        android:layout_marginRight="4dp"
+        android:layout_marginTop="8dp"
+        android:gravity="center_horizontal"
+        android:text="¡Gracias!"
+        style="@style/TextBold20Coppel"
+        android:textColor="@color/colorPrimaryCoppelAmarillo"/>
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/btn_dialog"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/text_dialog2"
+        android:layout_centerHorizontal="true"
+        android:layout_marginBottom="8dp"
+        android:layout_marginLeft="72dp"
+        android:layout_marginRight="72dp"
+        android:background="@color/colorPrimaryCoppelAzul"
+        android:text="ACEPTAR"
+        android:textColor="#ffffffff"
+        android:visibility="gone" />
+
+</RelativeLayout>

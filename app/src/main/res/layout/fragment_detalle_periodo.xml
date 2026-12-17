@@ -1,0 +1,310 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/layoutContainer"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/colorBackgroundFragments"
+    android:fillViewport="true"
+    android:visibility="visible"
+    tools:context=".views.fragments.LoanSavingFundMainChildFragment">
+
+    <LinearLayout
+        android:id="@+id/layoutBtn"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:orientation="horizontal"
+        android:padding="20dp">
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnCancel"
+            style="@style/ButtonCoppel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginRight="10dp"
+            android:layout_weight="1"
+            android:background="@drawable/background_blue_rounded"
+            android:text="@string/btn_canceled_period"
+            android:textAllCaps="false"
+            android:textColor="@color/textWhiteBubble" />
+
+    </LinearLayout>
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/scrollContainer"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_above="@+id/layoutBtn"
+        android:background="@color/transparent"
+        android:fillViewport="true"
+        android:paddingBottom="10dp">
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@color/transparent"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:id="@+id/observacionesLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/layoutHeader"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:id="@+id/layoutObservaciones"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="-3dp"
+                    android:background="@color/colorBackgroundCoppelBlanco"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+
+                    <View
+                        android:id="@+id/bordeAmarillo"
+                        android:layout_width="match_parent"
+                        android:layout_height="4dp"
+                        android:background="@drawable/bg_gradient_grey" />
+
+                    <include layout="@layout/observaciones_periodo"
+                        android:id="@+id/observacionesInclude"/>
+
+                </LinearLayout>
+
+                <com.coppel.rhconecta.dev.views.customviews.ExpandableSimpleTitle
+                    android:id="@+id/expObservaciones"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingLeft="5dp"
+                    android:paddingRight="20dp" />
+
+            </LinearLayout>
+
+            <RelativeLayout
+                android:id="@+id/layoutHeader"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingLeft="20dp"
+                android:paddingTop="20dp"
+                android:paddingRight="20dp"
+                android:paddingBottom="10dp">
+
+                <androidx.cardview.widget.CardView xmlns:card_view="http://schemas.android.com/apk/res-auto"
+                    android:id="@+id/cardview"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="1dp"
+                    android:layout_marginRight="1dp"
+                    android:layout_marginBottom="5dp"
+                    android:orientation="horizontal"
+                    app:cardCornerRadius="4dp"
+                    app:cardElevation="4dp"
+                    card_view:cardBackgroundColor="@color/colorBackgroundCoppelBlanco">
+
+                    <RelativeLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentTop="true"
+                        android:layout_margin="4dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:padding="8dp"
+                            android:visibility="visible">
+
+                            <RelativeLayout
+                                android:id="@+id/layoutEstatusContainer"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:gravity="center_horizontal"
+                                android:visibility="visible">
+
+                                <LinearLayout
+                                    android:id="@+id/layoutEstatus"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_alignParentLeft="true"
+                                    android:layout_centerVertical="true"
+                                    android:paddingRight="4dp"
+                                    android:paddingBottom="8dp">
+
+                                    <TextView
+                                        android:id="@+id/estatus"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:layout_alignParentLeft="true"
+                                        android:layout_gravity="bottom|center_horizontal"
+                                        android:fontFamily="@font/lineto_circular_pro_book"
+                                        android:gravity="left|center_vertical"
+                                        android:paddingLeft="4dp"
+                                        android:paddingRight="4dp"
+                                        android:text="Autorizado (Modificado por Gerente)"
+                                        android:textColor="@color/colorBackgroundCoppelBlanco"
+                                        android:textSize="13sp"
+                                        android:visibility="visible" />
+
+                                </LinearLayout>
+
+                            </RelativeLayout>
+
+                            <RelativeLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center"
+                                android:layout_weight="1"
+                                android:gravity="center_horizontal">
+
+                                <TextView
+                                    style="@style/TextBook12Coppel"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_alignParentLeft="true"
+                                    android:layout_gravity="bottom|center_horizontal"
+                                    android:gravity="left|center_vertical"
+                                    android:text="@string/title_date_start"
+                                    android:textColor="@color/colorTextGrayDark"
+                                    android:visibility="visible" />
+
+                                <TextView
+                                    android:id="@+id/fechaInicio"
+                                    style="@style/TextMedium12Coppel"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_alignParentRight="true"
+                                    android:layout_centerHorizontal="true"
+                                    android:gravity="left|center_vertical"
+                                    android:text="Miércoles, 15-08-2019"
+                                    android:textColor="@color/colorTextGrayDark"
+                                    android:visibility="visible" />
+                            </RelativeLayout>
+
+                            <RelativeLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center"
+                                android:layout_weight="1"
+                                android:gravity="center_horizontal">
+
+                                <TextView
+                                    style="@style/TextBook12Coppel"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_alignParentLeft="true"
+                                    android:layout_centerHorizontal="true"
+                                    android:layout_gravity="bottom|center_horizontal"
+                                    android:gravity="left|center_vertical"
+                                    android:maxLines="2"
+                                    android:minHeight="20dp"
+                                    android:text="@string/title_date_end"
+                                    android:textColor="@color/colorTextGrayDark"
+                                    android:visibility="visible" />
+
+                                <TextView
+                                    android:id="@+id/fechaFin"
+                                    style="@style/TextMedium12Coppel"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_alignParentRight="true"
+                                    android:layout_centerHorizontal="true"
+                                    android:layout_gravity="bottom|center_horizontal"
+                                    android:gravity="left|center_vertical"
+                                    android:text="Miércoles, 15-08-2019"
+                                    android:textColor="@color/colorTextGrayDark"
+                                    android:visibility="visible" />
+
+                            </RelativeLayout>
+
+                            <RelativeLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center"
+                                android:layout_weight="1"
+                                android:gravity="center_horizontal">
+
+                                <TextView
+                                    style="@style/TextBook12Coppel"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_alignParentLeft="true"
+                                    android:layout_centerHorizontal="true"
+                                    android:layout_gravity="bottom|center_horizontal"
+                                    android:text="@string/title_holidays_days"
+                                    android:textColor="@color/textBlack"
+                                    android:visibility="visible" />
+
+                                <TextView
+                                    android:id="@+id/diasVacaciones"
+                                    style="@style/TextMedium12Coppel"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_alignParentRight="true"
+                                    android:layout_centerHorizontal="true"
+                                    android:layout_gravity="bottom|center_horizontal"
+                                    android:gravity="left|center_vertical"
+                                    android:text="3 días"
+                                    android:textColor="@color/textBlack"
+                                    android:visibility="visible" />
+
+                            </RelativeLayout>
+
+                        </LinearLayout>
+
+                    </RelativeLayout>
+
+                </androidx.cardview.widget.CardView>
+
+            </RelativeLayout>
+
+            <RelativeLayout
+                android:id="@+id/layoutCalendar"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/observacionesLayout"
+                android:layout_marginLeft="20dp"
+                android:layout_marginTop="16dp"
+                android:layout_marginRight="20dp"
+                android:background="@color/transparent"
+                android:orientation="vertical"
+                android:visibility="visible">
+
+                <TextView
+                    android:id="@+id/monthName"
+                    style="@style/TextBold14Coppel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="10dp"
+                    android:text=""
+                    android:textColor="@color/colorTextCoppelNegro" />
+                <!--<android:text="Octubre 2019"-->
+
+                <com.coppel.rhconecta.dev.views.calendar.collapsible.widget.CollapsibleCalendar
+                    android:id="@+id/collapsibleCalendarView"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/monthName"
+                    android:layout_alignParentBottom="true"
+                    android:layout_marginTop="0dp"
+                    android:layout_marginBottom="0dp"
+                    app:buttonLeft_drawableTintColor="@android:color/white"
+                    app:buttonRight_drawableTintColor="@android:color/white"
+                    app:eventColor="@android:color/white"
+                    app:expandIconColor="@android:color/white"
+                    app:primaryColor="@color/transparent"
+                    app:selectedItem_background="@drawable/circle_green_solid_background"
+                    app:selectedItem_textColor="@color/textSelectCalendar"
+                    app:textColor="@color/textBlack"
+                    app:todayItem_background="@drawable/circle_white_stroke_background"
+                    app:todayItem_textColor="@color/textTodayCalendar" />
+
+            </RelativeLayout>
+
+        </RelativeLayout>
+
+    </androidx.core.widget.NestedScrollView>
+
+</RelativeLayout>
