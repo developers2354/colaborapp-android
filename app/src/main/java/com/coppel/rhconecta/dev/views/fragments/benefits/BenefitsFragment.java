@@ -87,7 +87,7 @@ import static com.coppel.rhconecta.dev.views.utils.AppConstants.BUNDLE_LETTER;
 import static com.coppel.rhconecta.dev.views.utils.AppConstants.SHARED_PREFERENCES_CENTRO;
 import static com.coppel.rhconecta.dev.views.utils.AppConstants.SHARED_PREFERENCES_TOKEN;
 import static com.coppel.rhconecta.dev.views.utils.TextUtilities.capitalizeText;
-import static io.realm.internal.SyncObjectServerFacade.getApplicationContext;
+import static com.coppel.rhconecta.dev.system.context.AppContext.getApplicationContext;
 
 /* */
 public class BenefitsFragment

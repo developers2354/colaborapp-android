@@ -4,8 +4,6 @@ import static com.coppel.rhconecta.dev.business.Configuration.AppConfig.ENDPOINT
 import static com.coppel.rhconecta.dev.views.utils.AppConstants.SHARED_PREFERENCES_FIREBASE_TOKEN;
 
 import android.app.Activity;
-import android.content.ContentResolver;
-import android.content.ContentValues;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
@@ -15,8 +13,6 @@ import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.net.Uri;
 import android.os.Build;
-import android.os.Environment;
-import android.provider.MediaStore;
 import android.provider.Settings;
 import android.util.Base64;
 import android.util.Log;
@@ -24,7 +20,6 @@ import android.util.TypedValue;
 import android.widget.ImageView;
 
 import androidx.annotation.NonNull;
-import androidx.annotation.RequiresApi;
 import androidx.core.content.FileProvider;
 import androidx.fragment.app.FragmentManager;
 
@@ -47,7 +42,6 @@ import com.microsoft.identity.client.exception.MsalException;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
-import java.io.OutputStream;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.Locale;
@@ -356,76 +350,51 @@ public class AppUtilities {
         return normalizedImage.replaceAll("\\s+", "");
     }
 
-    /**
-     *
-     */
-    public static File savePDFFile(Context context, String name, String base64) {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q)
-            return savePdfFileQ(context, name, base64);
-        return savePdfFile(name, base64);
-    }
+    /** Carpeta privada (caché de la app) donde se guardan temporalmente los PDF descargados. */
+    private static final String PDF_CACHE_DIR = "pdfs";
+    /** Los PDF temporales se borran después de este tiempo. */
+    private static final long PDF_CACHE_TTL_MS = 24L * 60L * 60L * 1000L;
 
     /**
+     * Guarda el PDF (recibos, cartas laborales, etc.) en el almacenamiento PRIVADO de la app.
      *
+     * <p>Remediación Checkmarx 2026-12-17 (Privacy_Violation, CWE-359): antes se escribía en
+     * Descargas públicas, donde cualquier app con permiso de almacenamiento podía leer los datos
+     * de nómina del colaborador. Ahora vive en {@code getCacheDir()/pdfs}, solo se expone a otra
+     * app mediante {@link FileProvider} con permiso temporal de lectura, y se borra a las 24 h.
      */
-    private static File savePdfFile(String name, String base64) {
-        FileOutputStream os = null;
-        try {
-            String downloadPath =
-                    Environment.getExternalStorageDirectory() + "/" + Environment.DIRECTORY_DOWNLOADS;
-            File path = new File(downloadPath + "/" + AppConstants.APP_FOLDER);
-            path.mkdirs();
-            File pdf = new File(path, name + "_" + TextUtilities.dateFormatter(new Date(), AppConstants.DATE_FORMAT_YYYY_MM_DD_T_HH_MM_SS) + ".pdf");
-            byte[] pdfAsBytes = Base64.decode(base64, Base64.DEFAULT);
-            os = new FileOutputStream(pdf);
-            os.write(pdfAsBytes);
-            os.flush();
-            os.close();
+    public static File savePDFFile(Context context, String name, String base64) {
+        if (context == null || base64 == null) return null;
+        File directory = new File(context.getCacheDir(), PDF_CACHE_DIR);
+        if (!directory.exists() && !directory.mkdirs()) return null;
+        deleteExpiredPdfs(directory);
+
+        String safeName = (name == null ? "documento" : name).replaceAll("[^A-Za-z0-9_-]", "_");
+        String timeStamp = TextUtilities
+                .dateFormatter(new Date(), AppConstants.DATE_FORMAT_YYYY_MM_DD_T_HH_MM_SS)
+                .replaceAll("[^A-Za-z0-9_-]", "_");
+        File pdf = new File(directory, safeName + "_" + timeStamp + ".pdf");
+
+        try (FileOutputStream outputStream = new FileOutputStream(pdf)) {
+            outputStream.write(Base64.decode(base64, Base64.DEFAULT));
+            outputStream.flush();
             return pdf;
-        } catch (IOException ioe) {
-            //ioe.printStackTrace();
+        } catch (IOException | IllegalArgumentException exception) {
+            //noinspection ResultOfMethodCallIgnored
+            pdf.delete();
             return null;
-        } finally {
-            if (os != null) {
-                try {
-                    os.close();
-                } catch (IOException e) {
-                    // Error al cerrar
-                }
-            }
         }
     }
 
-    /**
-     *
-     */
-    @RequiresApi(Build.VERSION_CODES.Q)
-    private static File savePdfFileQ(Context context, String name, String base64) {
-        try {
-            String directoryPath = Environment.DIRECTORY_DOWNLOADS + "/" + AppConstants.APP_FOLDER;
-
-            ContentResolver contentResolver = context.getContentResolver();
-            ContentValues values = new ContentValues();
-
-            String timeStamp = TextUtilities
-                    .dateFormatter(new Date(), AppConstants.DATE_FORMAT_YYYY_MM_DD_T_HH_MM_SS);
-            String fileName = name + "_" + timeStamp + ".pdf";
-
-            values.put(MediaStore.MediaColumns.DISPLAY_NAME, fileName);
-            values.put(MediaStore.MediaColumns.MIME_TYPE, "application/pdf");
-
-            values.put(MediaStore.MediaColumns.RELATIVE_PATH, directoryPath);
-
-            Uri uri = contentResolver.insert(MediaStore.Files.getContentUri("external"), values);
-            byte[] pdfAsBytes = Base64.decode(base64, Base64.DEFAULT);
-            OutputStream outputStream = contentResolver.openOutputStream(uri);
-            outputStream.write(pdfAsBytes);
-            outputStream.flush();
-            outputStream.close();
-            return new File(directoryPath, fileName);
-        } catch (IOException ioe) {
-            //ioe.printStackTrace();
-            return null;
+    private static void deleteExpiredPdfs(File directory) {
+        File[] files = directory.listFiles();
+        if (files == null) return;
+        long limit = System.currentTimeMillis() - PDF_CACHE_TTL_MS;
+        for (File file : files) {
+            if (file.isFile() && file.lastModified() < limit) {
+                //noinspection ResultOfMethodCallIgnored
+                file.delete();
+            }
         }
     }
 

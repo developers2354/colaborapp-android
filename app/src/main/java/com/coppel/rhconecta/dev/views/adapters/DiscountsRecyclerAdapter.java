@@ -27,7 +27,7 @@ import java.util.List;
 //import butterknife.BindView;
 //import butterknife.ButterKnife;
 
-import static io.realm.internal.SyncObjectServerFacade.getApplicationContext;
+import static com.coppel.rhconecta.dev.system.context.AppContext.getApplicationContext;
 
 public class DiscountsRecyclerAdapter extends RecyclerView.Adapter<DiscountsRecyclerAdapter.ViewHolder> {
 

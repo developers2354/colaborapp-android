@@ -83,6 +83,13 @@ class CalculatorActivity : AppCompatActivity(), CalculatorFragmentCommunication 
     }
 
     override fun <T : Any> saveInfo(key: String, t: T) {
+        // Remediacion Checkmarx (Parameter_Tampering, CWE-472): solo se aceptan las llaves conocidas
+        // del flujo de la calculadora; los montos ya llegan validados por rango (validateAmount).
+        if (key !in ALLOWED_INFO_KEYS) return
         data[key] = t
+    }
+
+    companion object {
+        private val ALLOWED_INFO_KEYS = setOf("info", "hideAer", "salary", "savings", "retirenment")
     }
 }

@@ -1,11 +1,8 @@
 package com.coppel.rhconecta.dev.presentation.common.extension;
 
-import static com.coppel.rhconecta.dev.business.utils.ServicesConstants.URL_BASE;
-import static com.coppel.rhconecta.dev.business.utils.ServicesConstants.AUTHORIZATION;
 
 import android.content.Intent;
 
-import com.coppel.rhconecta.dev.BuildConfig;
 import com.coppel.rhconecta.dev.system.encryption.EncryptionAES;
 
 import java.io.Serializable;

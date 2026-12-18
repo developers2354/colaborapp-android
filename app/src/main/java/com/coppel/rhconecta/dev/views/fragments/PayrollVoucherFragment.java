@@ -341,4 +341,22 @@ public class PayrollVoucherFragment extends Fragment implements IServicesContrac
             requestPayrollVoucherDetails(payrollToGet, parent.getProfileResponse().getCorreo(), ServicesConstants.SHIPPING_OPTION_DOWNLOAD_PDF);
         }
     }
+
+    // Remediacion Checkmarx 2026-12-17 (Privacy_Violation): pantalla con datos de nomina/ahorro.
+    // FLAG_SECURE impide capturas de pantalla, grabacion y la vista previa en "Recientes".
+    @Override
+    public void onResume() {
+        super.onResume();
+        if (getActivity() != null) {
+            getActivity().getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE);
+        }
+    }
+
+    @Override
+    public void onPause() {
+        if (getActivity() != null) {
+            getActivity().getWindow().clearFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE);
+        }
+        super.onPause();
+    }
 }

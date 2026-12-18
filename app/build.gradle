@@ -184,11 +184,10 @@ dependencies {
     // SquareUp
     implementation "com.squareup.retrofit2:retrofit:${rootProject.ext.retrofitVersion}"
     implementation "com.squareup.retrofit2:converter-gson:2.8.9"//${rootProject.ext.retrofitVersion}"
-    implementation "com.squareup.okhttp3:logging-interceptor:${rootProject.ext.okhttpInterceptorVersion}"
     implementation "com.squareup:otto:${rootProject.ext.ottoVersion}"
 
-    // Añade esta dependencia para ver los logs de red
-    implementation "com.squareup.okhttp3:logging-interceptor:4.9.3"
+    // Logs de red (solo se activan en DEBUG; ver configuracion del cliente HTTP). Alineado con okhttp 4.12.0
+    implementation "com.squareup.okhttp3:logging-interceptor:4.12.0"
 
 
     // Glide
@@ -305,15 +304,17 @@ configurations.all {
 
         force 'commons-io:commons-io:2.16.1'
 
-        force 'io.netty:netty-common:4.1.138.Final'
-        force 'io.netty:netty-buffer:4.1.138.Final'
-        force 'io.netty:netty-transport:4.1.138.Final'
-        force 'io.netty:netty-codec:4.1.138.Final'
-        force 'io.netty:netty-handler:4.1.138.Final'
-        force 'io.netty:netty-codec-http:4.1.138.Final'
-        force 'io.netty:netty-codec-http2:4.1.138.Final'
-        force 'io.netty:netty-handler-proxy:4.1.138.Final'
-        force 'io.netty:netty-codec-socks:4.1.138.Final'
+        // Remediacion SCA (Checkmarx 2026-12-17): netty ya no entra al classpath (grpc-netty se retiro);
+        // los force de netty 4.1.138 solo lo declaraban y el SCA lo reportaba. Se eliminan.
+
+        // opentelemetry-api 1.18.0 (lo trae MSAL) -> CVE-2026-45292 / CVE-2026-118259
+        force 'io.opentelemetry:opentelemetry-api:1.67.0'
+        force 'io.opentelemetry:opentelemetry-context:1.67.0'
+
+        // bson 3.12.1 (lo trae realm-android-library 10.19.0, ultima version) -> CVE-2026-141347.
+        // Realm local solo usa org.bson.types.ObjectId y Decimal128, estables en bson 5.x.
+        force 'org.mongodb:bson:5.17.0'
+
 
         force 'com.squareup.okhttp3:okhttp:4.12.0'
 
@@ -329,7 +330,9 @@ configurations.all {
 }
 
 realm {
-    syncEnabled = true
+    // Remediacion SCA (Checkmarx 2026-12-17): la app solo usa Realm local (RealmConfiguration), no Realm Sync.
+    // Con sync apagado deja de entrar realm-android-library-object-server (y sus dependencias de red).
+    syncEnabled = false
 }
 
 def getLocalProperties() {
@@ -351,8 +354,24 @@ android.applicationVariants.all { variant ->
 
     // En CI (Azure DevOps Secure Files) se indica la carpeta con GOOGLE_SERVICES_B64_DIR;
     // en local se usan los .b64 de app/config, que ya no se versionan (.gitignore).
-    def b64Dir = System.getenv('GOOGLE_SERVICES_B64_DIR') ? new File(System.getenv('GOOGLE_SERVICES_B64_DIR')) : rootProject.file("app/config")
-    def b64File = new File(b64Dir, "google-services-${buildTypeName}.json.b64")
+    // Remediacion Checkmarx (Stored_Absolute_Path_Traversal, CWE-36): la ruta que llega por variable de
+    // entorno se normaliza y se valida antes de usarse; el nombre del archivo solo admite el buildType.
+    if (!(buildTypeName ==~ /[a-z]+/)) {
+        throw new GradleException("[ERROR] buildType no valido para google-services: " + buildTypeName)
+    }
+    def envB64Dir = System.getenv('GOOGLE_SERVICES_B64_DIR')
+    def b64Dir = rootProject.file("app/config").canonicalFile
+    if (envB64Dir != null && !envB64Dir.trim().isEmpty()) {
+        def candidate = new File(envB64Dir.trim()).canonicalFile
+        if (!candidate.isAbsolute() || !candidate.isDirectory()) {
+            throw new GradleException("[ERROR] GOOGLE_SERVICES_B64_DIR no es un directorio valido")
+        }
+        b64Dir = candidate
+    }
+    def b64File = new File(b64Dir, "google-services-${buildTypeName}.json.b64").canonicalFile
+    if (b64File.parentFile != b64Dir) {
+        throw new GradleException("[ERROR] Ruta de google-services fuera del directorio permitido")
+    }
     def outputDir = file("src/${buildTypeName}")
     def outputFile = new File(outputDir, "google-services.json")
 

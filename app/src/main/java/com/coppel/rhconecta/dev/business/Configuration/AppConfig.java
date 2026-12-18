@@ -1,6 +1,6 @@
 package com.coppel.rhconecta.dev.business.Configuration;
 
-import static io.realm.internal.SyncObjectServerFacade.getApplicationContext;
+import static com.coppel.rhconecta.dev.system.context.AppContext.getApplicationContext;
 
 import android.content.Context;
 import android.content.pm.PackageInfo;

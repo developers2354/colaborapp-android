@@ -1085,16 +1085,33 @@ public class HomeActivity
     }
 
     /**
+     * Devuelve la URL solo si es https y tiene host; en otro caso {@code null}.
+     * Evita abrir esquemas arbitrarios (javascript:, file:, intent:, http:) recibidos del servicio.
+     */
+    private static Uri safeHttpsUri(String url) {
+        if (url == null || url.trim().isEmpty()) return null;
+        Uri uri = Uri.parse(url.trim());
+        if (!"https".equalsIgnoreCase(uri.getScheme()) || uri.getHost() == null || uri.getHost().isEmpty()) {
+            return null;
+        }
+        return uri;
+    }
+
+    /**
      *
      */
     private void openExternalUrl(String url) {
-        Intent intentExternalUrl = new Intent(ACTION_VIEW, Uri.parse(url));
+        // Remediacion Checkmarx (Privacy_Violation): solo se abren URLs https y no se registra
+        // la URL completa (puede llevar tokens o datos del colaborador) en Crashlytics.
+        Uri uri = safeHttpsUri(url);
+        if (uri == null) return;
+        Intent intentExternalUrl = new Intent(ACTION_VIEW, uri);
         intentExternalUrl.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         intentExternalUrl.setPackage("com.android.chrome");
         try {
             startActivity(intentExternalUrl);
         } catch (ActivityNotFoundException ex) {
-            FirebaseCrashlytics.getInstance().log(url);
+            FirebaseCrashlytics.getInstance().log("openExternalUrl sin Chrome, host=" + uri.getHost());
             FirebaseCrashlytics.getInstance().recordException(ex);
             intentExternalUrl.setPackage(null);
             startActivity(intentExternalUrl);
@@ -1277,9 +1294,15 @@ public class HomeActivity
 
                     Intent play = new Intent();
                     play.setAction(ACTION_VIEW);
-                    play.setData(Uri.parse(externalUrlResponse.getData().getResponse().get(0).getClv_urlservicio()));
-                    play.setPackage("com.android.vending");
-                    startActivity(play);
+                    String playUrl = externalUrlResponse.getData().getResponse().get(0).getClv_urlservicio();
+                    Uri playUri = (playUrl != null && playUrl.trim().toLowerCase().startsWith("market://"))
+                            ? Uri.parse(playUrl.trim())
+                            : safeHttpsUri(playUrl);
+                    if (playUri != null) {
+                        play.setData(playUri);
+                        play.setPackage("com.android.vending");
+                        startActivity(play);
+                    }
                 }
                 break;
             case EXPENSESTRAVEL:
@@ -1366,8 +1389,9 @@ public class HomeActivity
                 if (!externalUrlResponse.getData().getResponse().isEmpty()) {
                     String externalURL = externalUrlResponse.getData().getResponse().get(0).getClv_urlservicio();
 
-                    if (externalURL != null && externalURL.length() > 0) {
-                        Intent webIntent = new Intent(ACTION_VIEW, Uri.parse(externalURL));
+                    Uri vacanciesUri = safeHttpsUri(externalURL);
+                    if (vacanciesUri != null) {
+                        Intent webIntent = new Intent(ACTION_VIEW, vacanciesUri);
                         startActivity(webIntent);
                     }
                 }

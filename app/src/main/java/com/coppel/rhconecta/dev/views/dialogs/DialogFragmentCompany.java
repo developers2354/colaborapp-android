@@ -43,7 +43,7 @@ import com.squareup.picasso.Picasso;
 //import butterknife.BindView;
 //import butterknife.ButterKnife;
 
-import static io.realm.internal.SyncObjectServerFacade.getApplicationContext;
+import static com.coppel.rhconecta.dev.system.context.AppContext.getApplicationContext;
 
 public class DialogFragmentCompany extends DialogFragment implements View.OnClickListener {
 
