@@ -1,5 +1,6 @@
 package com.coppel.rhconecta.dev.views.activities;
 
+import java.io.Serializable;
 import static com.coppel.rhconecta.dev.views.utils.AppConstants.BUNDLE_OPTION_COLABORATOR_SCHEDULE;
 import static com.coppel.rhconecta.dev.views.utils.AppConstants.BUNDLE_OPTION_DATA_HOLIDAYS;
 import static com.coppel.rhconecta.dev.views.utils.AppConstants.BUNDLE_OPTION_HOLIDAYREQUESTS;
@@ -117,7 +118,9 @@ public class VacacionesActivity extends AnalyticsTimeAppCompatActivity implement
         }
 
         TAG_FRAGMENT = IntentExtension.getStringExtra(getIntent(), BUNDLE_OPTION_HOLIDAYS);
-        data = IntentExtension.getSerializableExtra(getIntent(), BUNDLE_OPTION_DATA_HOLIDAYS);
+        data = IntentExtension.<Serializable>getSerializableExtra(getIntent(), BUNDLE_OPTION_DATA_HOLIDAYS,
+                ConfigurationHolidaysData.class, HolidayPeriod.class, ColaboratorHoliday.class,
+                CalendarProposedData.class, SpliceSelectedVO.class);
 
         childFragmentManager = getSupportFragmentManager();
         fragmentTransaction = childFragmentManager.beginTransaction();

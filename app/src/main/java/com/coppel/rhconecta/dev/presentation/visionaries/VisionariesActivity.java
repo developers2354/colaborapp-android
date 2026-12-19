@@ -81,8 +81,8 @@ public class VisionariesActivity extends AnalyticsTimeAppCompatActivity implemen
      *
      */
     private void initValues() {
-        visionaryType = (VisionaryType) IntentExtension.getSerializableExtra(getIntent(), TYPE);
-        accessOption = (AccessOption) IntentExtension.getSerializableExtra(getIntent(), ACCESS_OPTION);
+        visionaryType = IntentExtension.getSerializableExtra(getIntent(), TYPE, VisionaryType.class);
+        accessOption = IntentExtension.getSerializableExtra(getIntent(), ACCESS_OPTION, AccessOption.class);
     }
 
     /**

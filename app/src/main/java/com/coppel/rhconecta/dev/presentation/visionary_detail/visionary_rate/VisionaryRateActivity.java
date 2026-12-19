@@ -73,10 +73,10 @@ public class VisionaryRateActivity extends AppCompatActivity {
      */
     private void initValues() {
         options = new ArrayList<>();
-        visionary = (Visionary) IntentExtension.getSerializableExtra(getIntent(), VISIONARY);
-        visionaryType = (VisionaryType) IntentExtension.getSerializableExtra(getIntent(), VISIONARY_TYPE);
-        requiredRateStatus = (Visionary.RateStatus) IntentExtension
-                .getSerializableExtra(getIntent(), VISIONARY_RATE_STATUS);
+        visionary = IntentExtension.getSerializableExtra(getIntent(), VISIONARY, Visionary.class);
+        visionaryType = IntentExtension.getSerializableExtra(getIntent(), VISIONARY_TYPE, VisionaryType.class);
+        requiredRateStatus = IntentExtension
+                .getSerializableExtra(getIntent(), VISIONARY_RATE_STATUS, Visionary.RateStatus.class);
     }
 
     /**

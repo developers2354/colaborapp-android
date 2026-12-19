@@ -81,7 +81,8 @@ public class GastosViajeActivity extends AnalyticsTimeAppCompatActivity implemen
         }
 
         TAG_FRAGMENT = IntentExtension.getStringExtra(getIntent(), BUNDLE_OPTION_TRAVEL_EXPENSES);
-        data = IntentExtension.getSerializableExtra(getIntent(), BUNDLE_OPTION_DATA_TRAVEL_EXPENSES);
+        data = IntentExtension.getSerializableExtra(getIntent(), BUNDLE_OPTION_DATA_TRAVEL_EXPENSES,
+                DetailExpenseTravelData.class);
         if (getIntent().hasExtra("AUTHORIZE")) {
             goToAuthorize = IntentExtension.getBooleanExtra(getIntent(), "AUTHORIZE");
         }

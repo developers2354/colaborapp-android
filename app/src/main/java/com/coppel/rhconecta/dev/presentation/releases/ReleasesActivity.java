@@ -73,7 +73,7 @@ public class ReleasesActivity extends AnalyticsTimeAppCompatActivity implements 
      *
      */
     private void initValues(){
-        accessOption = (AccessOption) IntentExtension.getSerializableExtra(getIntent(), ACCESS_OPTION);
+        accessOption = IntentExtension.getSerializableExtra(getIntent(), ACCESS_OPTION, AccessOption.class);
     }
 
     /**

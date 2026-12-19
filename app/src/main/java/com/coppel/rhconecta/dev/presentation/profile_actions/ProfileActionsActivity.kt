@@ -66,7 +66,8 @@ class ProfileActionsActivity : AnalyticsTimeAppCompatActivity(),
     private fun initValues() {
         profileResponse = IntentExtension.getSerializableExtra(
             intent,
-            AppConstants.BUNLDE_PROFILE_RESPONSE
+            AppConstants.BUNLDE_PROFILE_RESPONSE,
+            ProfileResponse.Response::class.java
         ) as ProfileResponse.Response
     }
 

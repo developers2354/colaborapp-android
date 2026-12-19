@@ -40,7 +40,7 @@ public class PushInvasiveActivity extends AppCompatActivity {
 
         //ToolbarUI.setStatusBarTranslucent(this,true);
         if(getIntent().hasExtra(KEY_PUSH_DATA)){
-            pushData = (PushData) IntentExtension.getSerializableExtra(getIntent(), KEY_PUSH_DATA);
+            pushData = IntentExtension.getSerializableExtra(getIntent(), KEY_PUSH_DATA, PushData.class);
            /* PushInvasiveDialog pushInvasiveDialog = PushInvasiveDialog.getInstance((PushData)data);
             pushInvasiveDialog.setCancelable(true);
             pushInvasiveDialog.show(getSupportFragmentManager(),PushInvasiveDialog.TAG);*/

@@ -304,8 +304,14 @@ configurations.all {
 
         force 'commons-io:commons-io:2.16.1'
 
-        // Remediacion SCA (Checkmarx 2026-12-17): netty ya no entra al classpath (grpc-netty se retiro);
-        // los force de netty 4.1.138 solo lo declaraban y el SCA lo reportaba. Se eliminan.
+        // Remediacion SCA (Checkmarx 2026-12-18): netty no llega al APK, pero Checkmarx SCA resuelve todo el
+        // grafo de Gradle; sin version fija reporta netty 4.1.93/4.1.110. Se fija a 4.2.22.Final.
+        eachDependency { details ->
+            if (details.requested.group == 'io.netty') {
+                details.useVersion '4.2.22.Final'
+                details.because 'Checkmarx SCA 2026-12-18'
+            }
+        }
 
         // opentelemetry-api 1.18.0 (lo trae MSAL) -> CVE-2026-45292 / CVE-2026-118259
         force 'io.opentelemetry:opentelemetry-api:1.67.0'
@@ -344,7 +350,7 @@ def getLocalProperties() {
 }
 
 // ── Decodificación automática de google-services.json desde Base64 ────────────
-// Los archivos .b64 están en app/config/ (NO versionados) o en GOOGLE_SERVICES_B64_DIR (CI).
+// Los archivos .b64 están en app/config/ (NO versionados); en CI el pipeline los copia ahí.
 // Los google-services.json generados están en .gitignore (no se suben al repo).
 // Para actualizar las claves: regenerar el .b64 con:
 //   base64 -i app/src/<flavor>/google-services.json -o app/config/google-services-<flavor>.json.b64
@@ -352,22 +358,14 @@ def getLocalProperties() {
 android.applicationVariants.all { variant ->
     def buildTypeName = variant.buildType.name  // debug, development, release, staging
 
-    // En CI (Azure DevOps Secure Files) se indica la carpeta con GOOGLE_SERVICES_B64_DIR;
-    // en local se usan los .b64 de app/config, que ya no se versionan (.gitignore).
-    // Remediacion Checkmarx (Stored_Absolute_Path_Traversal, CWE-36): la ruta que llega por variable de
-    // entorno se normaliza y se valida antes de usarse; el nombre del archivo solo admite el buildType.
+    // Los .b64 se leen SOLO de app/config (no versionados, .gitignore). En CI (Azure DevOps) el pipeline
+    // descarga los Secure Files y los copia a app/config/ antes de compilar.
+    // Remediacion Checkmarx 2026-12-18 (Stored_Absolute_Path_Traversal, CWE-36): ya no se lee la carpeta de
+    // una variable de entorno (GOOGLE_SERVICES_B64_DIR); la ruta es fija y el nombre solo admite el buildType.
     if (!(buildTypeName ==~ /[a-z]+/)) {
         throw new GradleException("[ERROR] buildType no valido para google-services: " + buildTypeName)
     }
-    def envB64Dir = System.getenv('GOOGLE_SERVICES_B64_DIR')
     def b64Dir = rootProject.file("app/config").canonicalFile
-    if (envB64Dir != null && !envB64Dir.trim().isEmpty()) {
-        def candidate = new File(envB64Dir.trim()).canonicalFile
-        if (!candidate.isAbsolute() || !candidate.isDirectory()) {
-            throw new GradleException("[ERROR] GOOGLE_SERVICES_B64_DIR no es un directorio valido")
-        }
-        b64Dir = candidate
-    }
     def b64File = new File(b64Dir, "google-services-${buildTypeName}.json.b64").canonicalFile
     if (b64File.parentFile != b64Dir) {
         throw new GradleException("[ERROR] Ruta de google-services fuera del directorio permitido")

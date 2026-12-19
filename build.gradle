@@ -28,6 +28,18 @@ buildscript {
         // NOTE: Do not place your application dependencies here; they belong
         // in the individual module build.gradle files
     }
+
+    // Remediacion SCA (Checkmarx 2026-12-18): AGP 8.13.0 trae io.grpc:grpc-netty 1.69.1 -> netty 4.1.110.Final
+    // (y otros plugins declaran 4.1.93.Final). Checkmarx SCA analiza tambien el classpath de los plugins,
+    // no solo el APK, asi que se fija netty a una version sin los CVE reportados.
+    configurations.classpath {
+        resolutionStrategy.eachDependency { details ->
+            if (details.requested.group == 'io.netty') {
+                details.useVersion '4.2.22.Final'
+                details.because 'Checkmarx SCA 2026-12-18: netty 4.1.93/4.1.110 vulnerables'
+            }
+        }
+    }
 }
 
 allprojects {

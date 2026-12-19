@@ -69,8 +69,8 @@ public class FondoAhorroActivity extends AnalyticsTimeAppCompatActivity implemen
             actionBar.setDisplayShowHomeEnabled(true);
         }
 
-        loanSavingFundResponse = (LoanSavingFundResponse) IntentExtension
-                .getSerializableExtra(getIntent(), BUNDLE_SAVINFOUND);
+        loanSavingFundResponse = IntentExtension
+                .getSerializableExtra(getIntent(), BUNDLE_SAVINFOUND, LoanSavingFundResponse.class);
         optionSelected = IntentExtension.getIntExtra(getIntent(), BUNDLE_TYPE_SAVING_OPTION);
 
         childFragmentManager = getSupportFragmentManager();

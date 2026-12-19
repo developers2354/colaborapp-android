@@ -21,7 +21,8 @@ class ProfileDetailsActivity : AnalyticsTimeAppCompatActivity(), ZendeskStatusCa
     val profileResponse: ProfileResponse.Response by lazy {
         IntentExtension.getSerializableExtra(
                 intent,
-                AppConstants.BUNLDE_PROFILE_RESPONSE
+                AppConstants.BUNLDE_PROFILE_RESPONSE,
+                ProfileResponse.Response::class.java
         ) as ProfileResponse.Response
     }
 
