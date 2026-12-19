@@ -93,7 +93,7 @@ public class ReleaseDetailActivity extends AppCompatActivity {
      */
     private void initValues() {
         releaseId = IntentExtension.getIntExtra(getIntent(), RELEASE_ID);
-        accessOption = (AccessOption) IntentExtension.getSerializableExtra(getIntent(), ACCESS_OPTION);
+        accessOption = IntentExtension.getSerializableExtra(getIntent(), ACCESS_OPTION, AccessOption.class);
         Log.i("prueba","accessOption: " + accessOption);
     }
 

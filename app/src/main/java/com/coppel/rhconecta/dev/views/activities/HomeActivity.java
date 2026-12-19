@@ -357,8 +357,8 @@ public class HomeActivity
 
 
         Bundle bundle = getIntent().getExtras();
-        ProfileResponse bundleProfileResponse = (ProfileResponse) IntentExtension
-                .getSerializableExtra(getIntent(), AppConstants.BUNLDE_PROFILE_RESPONSE);
+        ProfileResponse bundleProfileResponse = IntentExtension
+                .getSerializableExtra(getIntent(), AppConstants.BUNLDE_PROFILE_RESPONSE, ProfileResponse.class);
         String bundleGotoSection = IntentExtension
                 .getStringExtra(getIntent(), AppConstants.BUNDLE_GOTO_SECTION);
 
@@ -381,8 +381,8 @@ public class HomeActivity
         } else finish();
 
         if (bundle != null && bundle.containsKey(NotificationDestination.NOTIFICATION_DESTINATION)) {
-            NotificationDestination destination = (NotificationDestination) IntentExtension
-                    .getSerializableExtra(getIntent(), NotificationDestination.NOTIFICATION_DESTINATION);
+            NotificationDestination destination = IntentExtension
+                    .getSerializableExtra(getIntent(), NotificationDestination.NOTIFICATION_DESTINATION, NotificationDestination.class);
             navigateToDestination(destination);
         }
 

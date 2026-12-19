@@ -1,5 +1,6 @@
 package com.coppel.rhconecta.dev.views.activities;
 
+import java.io.Serializable;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.WindowManager;
@@ -66,7 +67,8 @@ public class GastosViajeDetalleActivity extends AppCompatActivity  {
         }
 
         TAG_FRAGMENT = IntentExtension.getStringExtra(getIntent(), BUNDLE_OPTION_TRAVEL_EXPENSES);
-        data = IntentExtension.getSerializableExtra(getIntent(), BUNDLE_OPTION_DATA_TRAVEL_EXPENSES);
+        data = IntentExtension.<Serializable>getSerializableExtra(getIntent(), BUNDLE_OPTION_DATA_TRAVEL_EXPENSES,
+                ImportsList.class, DetailControlColaboratorResponse.class, DetailExpenseTravelData.class);
         childFragmentManager = getSupportFragmentManager();
         fragmentTransaction = childFragmentManager.beginTransaction();
         onEvent(TAG_FRAGMENT,data);

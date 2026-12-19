@@ -36,8 +36,8 @@ public class AnalyticsTimeManager {
     private AnalyticsTimeManager(SharedPreferences sharedPreferences) {
         this.sharedPreferences = sharedPreferences;
 
-        analyticsFlow = (AnalyticsFlow) SharedPreferencesExtension
-                .getSerializable(sharedPreferences, ANALYTICS_FLOW);
+        analyticsFlow = SharedPreferencesExtension
+                .getSerializable(sharedPreferences, ANALYTICS_FLOW, AnalyticsFlow.class);
         totalTimeInSeconds = SharedPreferencesExtension
                 .getLong(sharedPreferences, TOTAL_TIME_SECONDS, 0L);
         startRange = SharedPreferencesExtension

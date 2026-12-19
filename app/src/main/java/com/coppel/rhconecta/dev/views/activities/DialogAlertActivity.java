@@ -23,7 +23,6 @@ import com.coppel.rhconecta.dev.views.dialogs.DialogFragmentCompany;
 import com.coppel.rhconecta.dev.views.dialogs.DialogFragmentWarning;
 import com.coppel.rhconecta.dev.views.utils.AppUtilities;
 
-import java.io.Serializable;
 import java.util.List;
 
 //import butterknife.ButterKnife;
@@ -58,8 +57,8 @@ public class DialogAlertActivity extends AppCompatActivity implements IServicesC
         setContentView(binding.getRoot());
 
         this.dialogFragmentWarning = new DialogFragmentWarning();
-        Serializable temp = IntentExtension.getSerializableExtra(getIntent(), KEY_COMPANY);
-        BenefitsCompaniesResponse.Company company = (BenefitsCompaniesResponse.Company) temp;
+        BenefitsCompaniesResponse.Company company = IntentExtension
+                .getSerializableExtra(getIntent(), KEY_COMPANY, BenefitsCompaniesResponse.Company.class);
         coppelServicesPresenter = new CoppelServicesPresenter(this, DialogAlertActivity.this);
         showCompanyDialog(company);
     }

@@ -101,8 +101,8 @@ public class VisionaryDetailActivity extends AppCompatActivity {
     private void initValues() {
         visionaryId = IntentExtension.getStringExtra(getIntent(), VISIONARY_ID);
         visionaryVideoPreview = IntentExtension.getStringExtra(getIntent(), VISIONARY_IMAGE_PREVIEW);
-        visionaryType = (VisionaryType) IntentExtension.getSerializableExtra(getIntent(), VISIONARY_TYPE);
-        accessOption = (AccessOption) IntentExtension.getSerializableExtra(getIntent(), ACCESS_OPTION);
+        visionaryType = IntentExtension.getSerializableExtra(getIntent(), VISIONARY_TYPE, VisionaryType.class);
+        accessOption = IntentExtension.getSerializableExtra(getIntent(), ACCESS_OPTION, AccessOption.class);
     }
 
     /** */

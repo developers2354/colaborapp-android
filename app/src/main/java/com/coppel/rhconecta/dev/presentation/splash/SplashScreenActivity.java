@@ -152,8 +152,8 @@ public class SplashScreenActivity
      *
      */
     private void initValues() {
-        NotificationType notificationType = (NotificationType) IntentExtension
-                .getSerializableExtra(getIntent(), NotificationType.NOTIFICATION_TYPE);
+        NotificationType notificationType = IntentExtension
+                .getSerializableExtra(getIntent(), NotificationType.NOTIFICATION_TYPE, NotificationType.class);
 
         if (notificationType == null) {
             Bundle bundle = getIntent().getExtras();

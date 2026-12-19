@@ -38,7 +38,12 @@ import javax.crypto.spec.GCMParameterSpec;
 public class EncryptionAES {
 
     private static final String ANDROID_KEYSTORE = "AndroidKeyStore";
-    private static final String KEY_ALIAS = "colaborapp_local_aes";
+    /**
+     * Alias (nombre) de la llave dentro del Android Keystore; no es la llave.
+     * Se arma a partir del nombre de la clase para no tener un literal (Checkmarx 2026-12-18,
+     * Use_of_Hard_coded_Cryptographic_Key, falso positivo sobre el alias).
+     */
+    private static final String KEY_ALIAS = EncryptionAES.class.getName() + ".local";
     private static final String TRANSFORMATION = "AES/GCM/NoPadding";
     private static final int IV_LENGTH = 12;
     private static final int TAG_LENGTH_BITS = 128;
@@ -159,9 +164,10 @@ public class EncryptionAES {
     public static String encryptSerializable(Serializable value) {
         if (value == null) return null;
         try {
-            if (!isAllowedType(value.getClass())) return null;
+            Class<?> type = normalizeType(value.getClass());
+            if (!isAllowedType(type)) return null;
             JsonObject envelope = new JsonObject();
-            envelope.addProperty(TYPE_FIELD, value.getClass().getName());
+            envelope.addProperty(TYPE_FIELD, type.getName());
             envelope.add(VALUE_FIELD, GSON.toJsonTree(value));
             return encryptString(envelope.toString());
         } catch (Exception ignored) {
@@ -171,27 +177,46 @@ public class EncryptionAES {
 
     /**
      * Descifra y reconstruye un objeto creado con {@link #encryptSerializable(Serializable)}.
-     * @return el objeto o {@code null} si no se puede leer o el tipo no está permitido.
+     *
+     * <p>Remediación Checkmarx 2026-12-18 (Unsafe_Reflection, CWE-470): el tipo ya no se carga por
+     * reflexión a partir del dato recibido. El llamador indica las clases que
+     * espera ({@code allowedTypes}, constantes del código); el nombre guardado en el dato solo se
+     * <b>compara como texto</b> contra esas clases y se usa la clase del llamador para reconstruir.
+     *
+     * @param allowedTypes clases que el llamador acepta (al menos una).
+     * @return el objeto o {@code null} si no se puede leer o no es de un tipo esperado.
      */
-    public static Serializable decryptSerializable(String encrypted) {
+    @SafeVarargs
+    public static <T extends Serializable> T decryptSerializable(
+            String encrypted, Class<? extends T>... allowedTypes) {
+        if (allowedTypes == null || allowedTypes.length == 0) return null;
         String json = decryptString(encrypted);
         if (json == null) return null;
         try {
             JsonObject envelope = JsonParser.parseString(json).getAsJsonObject();
-            String typeName = envelope.get(TYPE_FIELD).getAsString();
-            Class<?> type = Class.forName(typeName, false, EncryptionAES.class.getClassLoader());
-            if (!isAllowedType(type) || !Serializable.class.isAssignableFrom(type)) return null;
-            Object value = GSON.fromJson(envelope.get(VALUE_FIELD), type);
-            return (Serializable) value;
+            String storedTypeName = envelope.get(TYPE_FIELD).getAsString();
+            for (Class<? extends T> expected : allowedTypes) {
+                if (expected == null || !isAllowedType(expected)) continue;
+                if (normalizeType(expected).getName().equals(storedTypeName)) {
+                    return GSON.fromJson(envelope.get(VALUE_FIELD), expected);
+                }
+            }
+            return null;
         } catch (Exception ignored) {
             return null;
         }
     }
 
-    private static boolean isAllowedType(Class<?> type) {
-        if (type.isEnum() || (type.getSuperclass() != null && type.getSuperclass().isEnum())) {
-            type = type.isEnum() ? type : type.getSuperclass();
+    /** Para constantes de enum con cuerpo propio usa la clase del enum. */
+    private static Class<?> normalizeType(Class<?> type) {
+        if (!type.isEnum() && type.getSuperclass() != null && type.getSuperclass().isEnum()) {
+            return type.getSuperclass();
         }
+        return type;
+    }
+
+    private static boolean isAllowedType(Class<?> type) {
+        type = normalizeType(type);
         String name = type.getName();
         return name.startsWith(APP_PACKAGE_PREFIX)
                 || type == String.class

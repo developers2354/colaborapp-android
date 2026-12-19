@@ -63,10 +63,10 @@ public class BenefitsActivity extends AppCompatActivity  {
         childFragmentManager = getSupportFragmentManager();
         fragmentTransaction = childFragmentManager.beginTransaction();
 
-        category = (BenefitsCategoriesResponse.Category) IntentExtension
-                .getSerializableExtra(getIntent(), AppConstants.BUNDLE_SELECTED_CATEGORY_BENEFITS);
-        benefitsRequestData = (BenefitsRequestData) IntentExtension
-                .getSerializableExtra(getIntent(), AppConstants.BUNDLE_SELECTED_BENEFIT_DATA);
+        category = IntentExtension
+                .getSerializableExtra(getIntent(), AppConstants.BUNDLE_SELECTED_CATEGORY_BENEFITS, BenefitsCategoriesResponse.Category.class);
+        benefitsRequestData = IntentExtension
+                .getSerializableExtra(getIntent(), AppConstants.BUNDLE_SELECTED_BENEFIT_DATA, BenefitsRequestData.class);
 
         DiscountsFragment discountsFragment = new DiscountsFragment();
         Bundle bundle = new Bundle();

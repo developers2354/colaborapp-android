@@ -76,8 +76,7 @@ public class ConfigLetterActivity extends AnalyticsTimeAppCompatActivity impleme
         }
 
         typeLetter = IntentExtension.getIntExtra(getIntent(), BUNDLE_LETTER);
-        letterConfigResponse = (LetterConfigResponse)
-                IntentExtension.getSerializableExtra(getIntent(), BUNDLE_RESPONSE_CONFIG_LETTER);
+        letterConfigResponse = IntentExtension.getSerializableExtra(getIntent(), BUNDLE_RESPONSE_CONFIG_LETTER, LetterConfigResponse.class);
 
         zendeskInbox.setOnClickListener(view -> clickZendesk());
         initPaging(typeLetter);

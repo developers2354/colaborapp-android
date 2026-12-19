@@ -69,11 +69,14 @@ public class IntentExtension {
     }
 
     /**
-     *
+     * Lee un objeto cifrado del Intent. {@code allowedTypes} son las clases que la pantalla espera;
+     * si el dato no es de ninguna de ellas se devuelve {@code null}.
      */
-    public static Serializable getSerializableExtra(Intent intent, String key){
+    @SafeVarargs
+    public static <T extends Serializable> T getSerializableExtra(
+            Intent intent, String key, Class<? extends T>... allowedTypes){
         String encryptedValue = intent.getStringExtra(key);
-        return EncryptionAES.decryptSerializable(encryptedValue);
+        return EncryptionAES.decryptSerializable(encryptedValue, allowedTypes);
     }
 
 }

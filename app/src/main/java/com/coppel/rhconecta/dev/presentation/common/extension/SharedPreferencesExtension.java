@@ -192,17 +192,18 @@ public class SharedPreferencesExtension {
         editor.apply();
     }
 
-    public static Serializable getSerializable(
+    @SafeVarargs
+    public static <T extends Serializable> T getSerializable(
             SharedPreferences sharedPreferences,
-            String key
+            String key,
+            Class<? extends T>... allowedTypes
     ) {
-        // Remediacion Checkmarx 2026-12-17 (CWE-502): ya no se deserializa con ObjectInputStream
         // ningun valor heredado en claro; si el valor no se puede descifrar se trata como ausente.
         if (key == null) return null;
         try {
             String encryptedValue = sharedPreferences.getString(key, null);
             if (encryptedValue == null) return null;
-            return EncryptionAES.decryptSerializable(encryptedValue);
+            return EncryptionAES.decryptSerializable(encryptedValue, allowedTypes);
         } catch (Exception exception) {
             return null;
         }

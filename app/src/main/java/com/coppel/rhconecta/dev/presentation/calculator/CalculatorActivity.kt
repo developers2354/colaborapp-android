@@ -48,7 +48,7 @@ class CalculatorActivity : AppCompatActivity(), CalculatorFragmentCommunication 
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
         containerHelp.visibility = GONE
         profileResponse = IntentExtension
-            .getSerializableExtra(intent, AppConstants.BUNLDE_PROFILE_RESPONSE) as ProfileResponse.Response
+            .getSerializableExtra(intent, AppConstants.BUNLDE_PROFILE_RESPONSE, ProfileResponse.Response::class.java) as ProfileResponse.Response
         fragment = WelcomeCalculatorFragment.newInstance()
         supportFragmentManager.beginTransaction().replace(R.id.content, fragment).commit()
     }
